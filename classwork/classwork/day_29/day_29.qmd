@@ -1,0 +1,219 @@
+```{python}
+import sys
+sys.path.append("../../../data")
+from lin301 import *
+import pandas as pd
+import re
+import matplotlib.pyplot as plt
+import spacy
+nlp = spacy.load("en_core_web_sm")
+```
+
+```{python}
+alice = book_to_df("alice.txt", "Alice")
+alice = add_columns(alice, stopwords)
+alice.head()
+```
+
+```{python}
+ly_words = alice[alice["is_ly"]]
+ly_words.groupby("word").size().sort_values(ascending=False).head(20)
+```
+
+```{python}
+say_forms = alice[alice["word"].isin(["say", "says", "said", "saying"])]
+say_forms.groupby("word").size()
+```
+
+```{python}
+go_forms = alice[alice["word"].isin(["go", "goes", "going", "went", "gone"])]
+go_forms.groupby("word").size()
+```
+
+```{python}
+doc = nlp("Alice quickly went down the hole, but the only way out was very ugly.")
+
+for token in doc:
+    print(token.text)
+```
+
+```{python}
+for token in doc:
+    print(token.text, token.lemma_, token.pos_)
+#ohhh this is JUICY
+```
+
+```{python}
+doc = nlp("The Queen said that Alice was only a silly little girl.")
+for token in doc:
+    print(token.text, token.lemma_, token.pos_,)
+```
+
+```{python}
+#example of how to build tables
+rows = []
+for w in words:
+    rows.append({"word": w, "chapter": chapter_num})
+df = pd.DataFrame(rows)
+```
+
+```{python}
+doc = nlp("Alice quickly went down the hole, but the only way out was very ugly.")
+
+rows = []
+for token in doc:
+    if token.is_alpha:
+        rows.append({"word": token.text.lower(),
+                     "lemma": token.lemma_.lower(),
+                     "pos": token.pos_,
+                     "is_stop": token.is_stop})
+df = pd.DataFrame(rows)
+df
+```
+
+```{python}
+df.groupby("pos").size()
+```
+
+```{python}
+df.groupby("lemma").size()
+```
+
+```{python}
+#SPLITING
+#before we had to 
+words = re.split(r"[\W_]+", chapter.lower())
+words = [w for w in words if w != ""]
+#but now we can
+doc = nlp(chapter)
+```
+
+```{python}
+#LOOP THROUGH TOKENS
+#before
+for w in words: 
+#now
+for token in doc:
+    if token.is_alpha:
+```
+
+```{python}
+#BUID THE ROW
+#before
+rows.append({"word": w, "chapter": chapter_num})
+#now
+rows.append({"word": token.text.lower(),
+             "lemma": token.lemma_.lower(),
+             "pos": token.pos_,
+             "is_stop": token.is_stop,
+             "chapter": chapter_num})
+             #note that we can use .lower
+```
+
+```{python}
+alice_sp = book_to_spacy_df("alice.txt", "Alice", nlp)
+alice_sp.head()
+
+alice = book_to_df('alice.txt', "Alice")
+
+print(len(alice))
+print(len(alice_sp))
+```
+
+```{python}
+alice_sp["is_ly"] = alice_sp["word"].str.endswith("ly")
+alice_sp[alice_sp["is_ly"]].groupby("pos").size().sort_values(ascending=False)
+#sorting ly words
+```
+
+```{python}
+not_adv = alice_sp[alice_sp["is_ly"] & (alice_sp["pos"] != "ADV")]
+not_adv.groupby("word").size().sort_values(ascending=False)
+#not all ly words are ADV
+```
+
+```{python}
+not_adv = alice_sp[alice_sp["is_ly"] & (alice_sp["pos"] != "ADV")]
+not_adv.groupby("word").size().sort_values(ascending=False)
+#not all ADV end in ly
+```
+
+```{python}
+#counting lemmas
+content = alice_sp[~alice_sp["is_stop"]]
+content.groupby("lemma").size().sort_values(ascending=False).head(10)
+```
+
+```{python}
+#thinks rabbit hole is PROPN
+alice_sp.head()
+```
+
+```{python}
+#fixing it
+alice_sp.loc[[2, 3], "pos"] = "NOUN"
+alice_sp.head()
+```
+
+```{python}
+#fix every rabbit
+rabbits = alice_sp[alice_sp["word"] == "rabbit"]
+rabbits.groupby("pos").size()
+```
+
+```{python}
+# Run book_to_spacy_df() on Mansfield Park. (It’s a long book – give it about 20 seconds.)
+# For each book, compute adverbs per 1,000 words, and -ly words per 1,000 words. (Hint: revisit your add_columns() function and use the .mean() method)
+# Which book uses more adverbs? Does the -ly rate tell the same story?
+mp_sp = book_to_spacy_df("mansfield_park.txt", "Mansfield Park", nlp)
+alice_sp = add_columns(alice_sp, stopwords)   # adds is_ly (and length, is_stopword)
+mp_sp = add_columns(mp_sp, stopwords)
+
+alice_sp["is_adv"] = alice_sp["pos"] == "ADV"
+mp_sp["is_adv"] = mp_sp["pos"] == "ADV"
+
+print("Alice adverbs per 1,000:", alice_sp["is_adv"].mean() * 1000)
+print("Alice -ly per 1,000:", alice_sp["is_ly"].mean() * 1000)
+print("Mansfield adverbs per 1,000:", mp_sp["is_adv"].mean() * 1000)
+print("Mansfield -ly per 1,000:", mp_sp["is_ly"].mean() * 1000)
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```

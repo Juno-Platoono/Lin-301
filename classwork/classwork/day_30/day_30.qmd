@@ -1,0 +1,203 @@
+```{python}
+import sys
+sys.path.append("../../../data")
+from lin301 import *
+import pandas as pd
+import re
+import matplotlib.pyplot as plt
+import spacy
+from spacy import displacy
+nlp = spacy.load("en_core_web_sm")
+```
+
+```{python}
+doc = nlp("I am delighted to be here today. We meet in an hour of change and challenge. Do cats eat bats?")
+
+for sent in doc.sents:
+    print(sent.text)
+    #split into sentances
+```
+
+```{python}
+alice_sp = book_to_spacy_df("alice.txt", "Alice", nlp)
+alice_sp.head()
+#can count sentances
+```
+
+```{python}
+#mesure size of sentances
+lengths = alice_sp.groupby(["chapter", "sentence"]).size()
+lengths.head()
+```
+
+```{python}
+avg_length = alice_sp.groupby(["chapter", "sentence"]).size().mean()
+avg_length
+```
+
+```{python}
+mp_sp = book_to_spacy_df('mansfield_park.txt','mansfield park',nlp)
+mp_sp.head()
+```
+
+```{python}
+mp_avg_length = mp_sp.groupby(["chapter", "sentence"]).size().mean()
+mp_avg_length
+```
+
+```{python}
+alice_lengths_avg = alice_sp.groupby(["chapter", "sentence"]).size().mean()
+print("Alice:", alice_lengths_avg)
+
+mp_sp = book_to_spacy_df("mansfield_park.txt", "Mansfield Park", nlp)
+mp_lengths_avg = mp_sp.groupby(["chapter", "sentence"]).size().mean()
+print("Mansfield Park:", mp_lengths_avg)
+#prof sulotion
+```
+
+```{python}
+doc = nlp("Do cats eat bats?")
+
+for token in doc:
+    print(token.text, token.dep_, token.head.text)
+```
+
+```{python}
+#waohhh treeeee
+
+doc = nlp("Do cats eat bats?")
+svg = displacy.render(doc, style="dep")
+with open("cats_eat_bats.svg", "w", encoding="utf-8") as f:
+    f.write(svg)
+
+#this is beutiful holy shit i love you
+```
+
+```{python}
+doc = nlp("Do bats eat cats?")
+svg = displacy.render(doc, style="dep")
+with open("bats_eat_cats.svg", "w", encoding="utf-8") as f:
+    f.write(svg)
+```
+
+```{python}
+# Label 	Meaning 	Example
+# nsubj 	subject 	cats eat bats
+# dobj 	direct object 	cats eat bats
+# ROOT 	main verb of the sentence 	cats eat bats
+# det 	determiner 	the cat
+# amod 	adjective modifier 	a little cake
+# prep 	preposition 	a song about soup
+# pobj 	object of a preposition 	a song about soup
+
+#https://github.com/explosion/spaCy/blob/master/spacy/glossary.py
+```
+
+```{python}
+doc = nlp("The Mock Turtle sang a song about soup.")
+for token in doc:
+    print(token.text, token.dep_, [child.text for child in token.children])
+```
+
+```{python}
+doc = nlp("The Hatter dropped his teacup on the floor.")
+for token in doc:
+    print(token.text, token.dep_, [child.text for child in token.children])
+    svg = displacy.render(doc, style="dep")
+with open("digle.svg", "w", encoding="utf-8") as f:
+    f.write(svg)
+```
+
+
+```{python}
+#SOV
+doc = nlp("Do cats eat bats?")
+
+for token in doc:
+    if token.pos_ == "VERB":
+        subjects = [c for c in token.children if c.dep_ == "nsubj"]
+        objects = [c for c in token.children if c.dep_ == "dobj"]
+        if subjects and objects:
+            print(subjects[0].lemma_, token.lemma_, objects[0].lemma_)
+```
+
+```{python}
+alice_svo = book_to_svo_df("alice.txt", "Alice", nlp)
+alice_svo.head()
+```
+
+```{python}
+#who does the most
+alice_svo.groupby("subject").size().sort_values(ascending=False).head(8)
+```
+
+```{python}
+# what does she do?
+she = alice_svo[alice_svo["subject"] == "she"]
+she.groupby("verb").size().sort_values(ascending=False).head(8)
+```
+
+-
+```{python}
+#what gets eaten
+eaten = alice_svo[alice_svo["verb"] == "eat"]
+eaten.groupby("object").size().sort_values(ascending=False)
+```
+
+```{python}
+#who does what?
+alice_svo.groupby("verb").size().sort_values(ascending=False).head(10)
+
+```
+
+```{python}
+alice_svo[alice_svo["subject"] == "queen"]
+
+```
+
+```{python}
+alice_svo[alice_svo["subject"] == "hatter"]
+
+```
+```{python}
+alice_svo[alice_svo["subject"] == "rabbit"]
+```
+
+```{python}
+alice_svo[alice_svo["verb"] == "say"]
+
+```
+
+```{python}
+food = ["cake", "tart", "soup", "tea", "bread", "butter", "egg", "jam", "pie"]
+
+alice_svo[alice_svo["object"].isin(food)]
+```
+
+```{python}
+clothing = ["hat", "pants", "shoe", "shirt", "dress", "crown", "sock", "gown"]
+
+alice_svo[alice_svo["object"].isin(clothing)]
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+

@@ -19,9 +19,11 @@ print(lines) #pulls an errror but lines dont conflict
 
 ```{python}
 def ly_rate(words):
-    total = 0\
-    for w in words if w .endswith("ly"):
-        total += 1
+    total = 0
+    for w in words:
+        if w .endswith("ly"):
+            total += 1
+
     return total / len(words) * 1000
 ```
 
@@ -30,9 +32,47 @@ ly_rate(["quickly","fox","only"])
 ```
 
 ```{python}
+def book_to_df(filename, label):
+    text = load_text(filename)
 
+    chapters = re.split(r"\nCHAPTER [IVXL]+", text)
+    chapters = chapters[1:]
+
+    rows = []
+    chapter_num = 0
+    for chapter in chapters:
+        chapter_num += 1
+        words = re.split(r"[\W_]+", chapter.lower())
+        words = [w for w in words if w != ""]
+        for w in words:
+            rows.append({"word": w, "chapter": chapter_num})
+
+    df = pd.DataFrame(rows)
+    df["text"] = label
+    return df
 ```
 
 ```{python}
 
+HERE = os.path.dirname(__file__)   # the folder lin301.py lives in: data/
+
+def load_text(filename):
+    with open(os.path.join(HERE, "gutenberg", filename), "r", encoding="utf-8") as f:
+        lines = f.readlines()
+
+    while not lines[0].startswith("*** START"):
+        lines = lines[1:]
+    lines = lines[1:]
+    while not lines[-1].startswith("*** END"):
+        lines = lines[:-1]
+    lines = lines[:-1]
+
+    return "".join(lines)
+```
+
+```{python}
+alice_df = book_to_df("alice.txt", "alice")
+mp_df = book_to_df("mansfield_park.txt", "mansfield")
+print(len(alice_df), alice_df["chapter"].nunique())
+print(len(mp_df), mp_df["chapter"].nunique())
 ```
