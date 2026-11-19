@@ -1,0 +1,158 @@
+```{python}
+import sys
+sys.path.append("../../../data")
+from lin301 import *
+
+import unicodedata
+import spacy
+nlp_it = spacy.load("it_core_news_sm")
+```
+
+```{python}
+for c in "aγж猫はコ":
+    print(c, unicodedata.name(c))
+```
+
+```{python}
+ja = "猫はコウモリを食べるの？"   # 'Do cats eat bats?'
+
+rows = []
+for c in ja:
+    if c.isalpha():
+        rows.append({"char": c, "script": script_of(c)})
+
+pd.DataFrame(rows).groupby("script").size()
+```
+
+```{python}
+#segmentaion
+zh = "猫吃蝙蝠吗？"           # 'Do cats eat bats?'
+print(zh.split())
+print(ja.split())
+```
+
+```{python}
+nlp_zh = spacy.load("zh_core_web_sm")
+nlp_ja = spacy.load("ja_core_news_sm")
+nlp_el = spacy.load("el_core_news_sm")
+nlp_ru = spacy.load("ru_core_news_sm")
+```
+
+```{python}
+for token in nlp_zh("猫吃蝙蝠吗？"):
+    print(token.text, token.lemma_, token.pos_)
+```
+
+```{python}
+for token in nlp_ja("猫はコウモリを食べるの？"):
+    print(token.text, token.lemma_, token.pos_)
+```
+
+```{python}
+for token in nlp_el("Η γάτα τρώει τη νυχτερίδα;"):
+    print(token.text, token.lemma_, token.pos_)
+```
+
+```{python}
+for token in nlp_ru("Кошки едят летучих мышей?"):
+    print(token.text, token.lemma_, token.pos_)
+```
+
+```{python}
+for token in nlp_ru("Кошки едят летучих мышей?"):
+    print(token.text, token.morph.get("Case")   )
+```
+
+```{python}
+el = "Η γάτα κοιμάται στον καναπέ."
+ru = "Кошка спит на диване."
+ja2 = "猫はソファで寝ます。"
+```
+
+```{python}
+for sentence in [el, ru, ja2]:
+           print(token.text, token.lemma_, token.pos_)
+for token in nlp_zh("猫在沙发上睡觉"):
+    print(token.text, token.lemma_, token.pos_)
+```
+
+```{python}
+for model, sentence in [(nlp_el, el), (nlp_ja, ja2), (nlp_zh, "猫在沙发上睡觉。")]:
+    print([(t.text, t.lemma_, t.pos_) for t in model(sentence)])
+```
+
+```{python}
+from unidecode import unidecode
+
+print(unidecode("Η γάτα τρώει τη νυχτερίδα;"))
+print(unidecode("猫吃蝙蝠吗？"))
+print(unidecode("猫はコウモリを食べるの？"))
+```
+
+```{python}
+from pypinyin import pinyin
+
+syllables = pinyin("猫吃蝙蝠吗？")
+print(syllables)
+print(" ".join([s[0] for s in syllables]))
+```
+
+```{python}
+from pypinyin import pinyin
+
+syllables = pinyin("猫吃蝙蝠吗？")
+print(syllables)
+```
+
+```{python}
+import nltk
+nltk.download("omw-2.0")
+```
+
+```{python}
+print(sorted(wn.langs()))
+```
+
+```{python}
+cat = wn.synset("cat.n.01")
+for lang in ["fra", "ita", "spa", "fin", "ell", "jpn", "cmn", "arb", "heb"]:
+    print(lang, cat.lemma_names(lang))
+```
+
+```{python}
+wn.synsets("gatto", lang="ita")
+```
+
+```{python}
+def is_a(word, category, lang="eng"):
+    for synset in wn.synsets(word, pos=wn.NOUN, lang=lang):
+        for path in synset.hypernym_paths():
+            if category in path:
+                return True
+    return False
+```
+```{python}
+it = book_to_spacy_df("alice_it.txt", "Italian", nlp_it, "CAPITOLO")
+it_nouns = it[it["pos"] == "NOUN"]
+
+food = wn.synset("food.n.01")
+lemmas = it_nouns["lemma"].unique()
+it_food = [lemma for lemma in lemmas if is_a(lemma, food, "ita")]
+print(sorted(it_food))
+```
+
+```{python}
+animal = wn.synset("animal.n.01")
+it_animals = [lemma for lemma in lemmas if is_a(lemma, animal, "ita")]
+print("alice" in it_animals)
+print(wn.synsets("alice", lang="ita"))
+```
+
+```{python}
+nlp_fr = spacy.load("fr_core_news_sm")
+fr = book_to_spacy_df("alice_fr.txt", "French", nlp_fr, "CHAPITRE")
+fr_lemmas = fr[fr["pos"] == "NOUN"]["lemma"].unique()
+
+fr_food = [lemma for lemma in fr_lemmas if is_a(lemma, food, "fra")]
+print(sorted(fr_food))
+```

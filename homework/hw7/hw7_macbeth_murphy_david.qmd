@@ -1,0 +1,166 @@
+```{python}
+import sys
+sys.path.append("../../data")
+from lin301 import *
+
+import unicodedata
+import spacy
+nlp = spacy.load("en_core_web_sm")
+nlp_fi = spacy.load("fi_core_news_sm")
+nlp_el = spacy.load("el_core_news_sm")
+import nltk
+from nltk.corpus import wordnet as wn
+```
+
+```{python}
+mb_en = load_words("macbeth_en.txt")
+```
+
+```{python}
+mb_fi = load_words("macbeth_fi.txt")
+```
+
+```{python}
+mb_el = load_words("macbeth_el.txt")
+```
+
+```{python}
+print(mb_en[:10])
+```
+
+```{python}
+book_to_spacy_df("macbeth_en.txt", "MacBeth_en",nlp,"ACT")
+```
+
+```{python}
+book_to_spacy_df("macbeth_el.txt", "MacBeth_el",nlp_el,"ΠΡΑΞΙΣ")
+```
+
+```{python}
+
+    text = load_text("macbeth_fi.txt")
+    chapters = re.split(r"(?m)^" + "NÄYTÖS" + r"\b.*$", text)
+    chapters = chapters[1:]
+    rows = []
+    chapter_num = 0
+    for chapter in chapters:
+        chapter_num += 1
+        doc = nlp_fi(chapter)
+        sentence_num = 0
+        for sent in doc.sents:
+            sentence_num += 1
+            for token in sent:
+                if token.is_alpha:
+                    rows.append({"word": token.text.lower(),
+                                 "lemma": token.lemma_.lower(),
+                                 "pos": token.pos_,
+                                 "morph": str(token.morph),
+                                 "is_stop": token.is_stop,
+                                 "sentence": sentence_num,
+                                 "chapter": chapter_num})
+    fi_df = pd.DataFrame(rows)
+    fi_df.head()
+```
+
+```{python}
+print("# of words in english:",len(mb_en))
+print("# of words in greek:",len(mb_el))
+print("# of words in finnish:",len(mb_fi))
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+

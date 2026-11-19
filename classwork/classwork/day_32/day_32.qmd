@@ -1,0 +1,176 @@
+```{python}
+import sys
+sys.path.append("../../../data")
+from lin301 import *
+
+import unicodedata
+import spacy
+nlp = spacy.load("en_core_web_sm")
+nlp_fr = spacy.load("fr_core_news_sm")
+nlp_it = spacy.load("it_core_news_sm")
+
+en = book_to_spacy_df("alice.txt", "English", nlp)
+fr = book_to_spacy_df("alice_fr.txt", "French", nlp_fr, "CHAPITRE")
+it = book_to_spacy_df("alice_it.txt", "Italian", nlp_it, "CAPITOLO")
+
+for df in [en, fr, it]:
+    print(df["text"][0], len(df), df["chapter"].max())
+```
+
+```{python}
+#every unicode character has a number
+print(ord("a"))
+print(ord("é"))
+print(ord("γ"))
+print(ord("猫"))
+print(chr(233))
+```
+
+```{python}
+#every unicode character has a name
+print(unicodedata.name("é"))
+print(unicodedata.name("γ"))
+print(unicodedata.name("ā"))
+print(unicodedata.name("ʻ"))
+```
+
+```{python}
+#same look, dif string
+a = "é"
+b = "e\u0301"   # e + COMBINING ACUTE ACCENT
+print(a, b)
+print(len(a), len(b))
+print(a == b)
+```
+
+```{python}
+#normalizing text
+print([unicodedata.name(c) for c in b])
+print(unicodedata.normalize("NFC", b) == a)
+```
+
+```{python}
+for l in "naïve":
+    print(l, ord(l), unicodedata.name(l))
+```
+
+```{python}
+print(ord("ñ"))
+print(unicodedata.name("ñ"))
+print(ord("ß"))
+print(unicodedata.name("ß"))
+print(ord("ж"))
+print(unicodedata.name("ж"))
+print(ord("ك"))
+print(unicodedata.name("ك"))
+```
+
+```{python}
+for c in "ñßжك":
+    print(c, ord(c), unicodedata.name(c))
+
+n_tilde = "n\u0303"
+print(len(n_tilde), unicodedata.normalize("NFC", n_tilde) == "ñ")
+```
+
+```{python}
+#mismatch unicode throws error
+with open("spanish_latin1.txt", "w", encoding="latin-1") as f:
+    f.write("Alicia, la niña, era matemática.")
+
+with open("spanish_latin1.txt", "r", encoding="utf-8") as f:
+    text = f.read()
+```
+
+```{python}
+#opposite does same
+with open("spanish_utf8.txt", "w", encoding="utf-8") as f:
+    f.write("Alicia, la niña, era matemática.")
+
+with open("spanish_utf8.txt", "r", encoding="latin-1") as f:
+    print(f.read())
+```
+
+```{python}
+doc = nlp_it("I gatti mangiano i pipistrelli?")
+
+for token in doc:
+    print(token.text, token.lemma_, token.pos_)
+```
+
+```{python}
+#morphology
+for token in doc:
+    print(token.text, token.morph)
+```
+
+```{python}
+for token in nlp("Do cats eat bats?"):
+    print(token.text, token.morph)
+```
+
+```{python}
+#prediction not facts 
+doc = nlp_fr("Les chats mangent-ils les chauves-souris ?")
+for token in doc:
+    print(token.text, token.lemma_, token.pos_)
+# mangent as an adverb? chauves-souris split into three?
+# Bigger models (fr_core_news_md, fr_core_news_lg) get mangent right – but every model splits chauves-souris at the hyphens: the tokenizer works before the model does.
+```
+
+```{python}
+doc = nlp_it("Alice cominciava a sentirsi stanca.")
+for token in doc:
+    print(token.text, token.lemma, token.pos, token.morph)
+```
+
+```{python}
+#english specific stuff
+chapters = re.split(r"(?im)^CHAPTER\s+(?:[IVXLCDM]+|\d+)\b", text)
+#"chapter"
+```
+
+```{python}
+def book_to_spacy_df(filename, label, nlp, chapter_word="CHAPTER"):
+    text = load_text(filename)
+    chapters = re.split(r"(?m)^" + chapter_word + r"\b.*$", text)
+```
+
+```{python}
+# sentance length
+for df in [en, fr, it]:
+    print(df["text"][0], df.groupby(["chapter", "sentence"]).size().mean())
+```
+
+```{python}
+# pronouns per 1000words
+for df in [en, fr, it]:
+    print(df["text"][0], round((df["pos"] == "PRON").mean() * 1000, 1))
+```
+
+```{python}
+for df in [en, fr, it]:
+    print(df["text"][0], round((df["pos"] == "DET").mean() * 1000, 1))
+```
+
+```{python}
+#auxilaries
+for df in [en, fr, it]:
+    print(df["text"][0], round((df["pos"] == "AUX").mean() * 1000, 1))
+```
+
+```{python}
+#gender
+fr_nouns = fr[fr["pos"] == "NOUN"]
+print("Feminine:", fr_nouns["morph"].str.contains("Gender=Fem").sum())
+print("Masculine:", fr_nouns["morph"].str.contains("Gender=Masc").sum())
+```
+
+```{python}
+
+```
+
+```{python}
+
+```
+

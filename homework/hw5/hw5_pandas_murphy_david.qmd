@@ -13,11 +13,4 @@ agot_list = [w for w in agot_list if w != ""]
 print(agot_list[0])
 print(agot_lines[0])
 
-
-
-
-
-
-
-
 ```

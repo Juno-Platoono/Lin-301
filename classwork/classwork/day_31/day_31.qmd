@@ -1,0 +1,162 @@
+```{python}
+import sys
+sys.path.append("../../../data")
+from lin301 import *
+
+import spacy
+nlp = spacy.load("en_core_web_sm")
+
+alice_svo = book_to_svo_df("alice.txt", "Alice", nlp)
+
+import nltk
+nltk.download("wordnet")
+from nltk.corpus import wordnet as wn
+```
+
+```{python}
+food = ["cake", "tart", "soup", "tea", "bread", "butter", "egg", "jam", "pie"]
+alice_svo[alice_svo["object"].isin(food)]
+#problem is we need to think of all food items ourselves
+#we need a dict that knows what words mean
+```
+
+```{python}
+wn.synsets("bat")
+```
+
+```{python}
+#what does each synset mean
+for synset in wn.synsets("bat"):
+    print(synset.name(), "→", synset.definition())
+```
+
+```{python}
+#more about a synset
+bat = wn.synset("bat.n.01")
+
+print(bat.definition())
+print(bat.lemma_names())
+print(wn.synset("bat.v.02").examples())
+```
+
+```{python}
+#only nouns please
+wn.synsets("bat", pos=wn.NOUN)
+```
+
+```{python}
+for word in ["bank", "duck", "soup"]:
+    print(word, len(wn.synsets(word)),
+          len(wn.synsets(word, pos=wn.NOUN)),
+          len(wn.synsets(word, pos=wn.VERB)))
+```
+
+```{python}
+#what is soup a type of ...dish
+soup = wn.synset("soup.n.01")
+soup.hypernyms()
+```
+
+```{python}
+#all the way up
+for path in soup.hypernym_paths():
+    print(" > ".join([s.name() for s in path]))
+```
+
+```{python}
+cat = wn.synset("cat.n.01")
+for path in cat.hypernym_paths():
+    print(" > ".join([s.name() for s in path]))
+```
+
+```{python}
+food = wn.synset("food.n.01")
+alice_svo["is_food"] = [is_a(w, food) for w in alice_svo["object"]]
+
+eaten = alice_svo[alice_svo["is_food"]]
+eaten.groupby("object").size().sort_values(ascending=False)
+```
+
+```{python}
+for synset in wn.synsets("table", pos=wn.NOUN):
+    print(synset.name(), "→", synset.definition())
+```
+
+```{python}
+wn.synsets("queen", pos=wn.NOUN)[0].definition()
+```
+
+```{python}
+animal = wn.synset("animal.n.01")
+alice_svo["subject_is_animal"] = [is_a(w, animal) for w in alice_svo["subject"]]
+
+animals = alice_svo[alice_svo["subject_is_animal"]]
+animals.groupby("subject").size().sort_values(ascending=False).head(10)
+```
+
+
+```{python}
+antonyms = []
+for synset in wn.synsets("slow"):
+    for lemma in synset.lemmas():
+        for ant in lemma.antonyms():
+            antonyms.append(ant.name())
+print(antonyms)
+```
+
+
+```{python}
+wn.synset("car.n.01").part_meronyms()[:6]
+```
+
+
+```{python}
+print(wn.synset("snore.v.01").entailments())
+print(wn.synset("buy.v.01").entailments())
+```
+
+
+```{python}
+dog = wn.synset("dog.n.01")
+for other in ["cat.n.01", "rabbit.n.01", "bat.n.01", "cake.n.03"]:
+    print(other, dog.wup_similarity(wn.synset(other)))
+```
+
+
+```{python}
+for word in ["good", "open", "happy"]:
+    antonyms = []
+    for synset in wn.synsets(word):
+        for lemma in synset.lemmas():
+            for ant in lemma.antonyms():
+                antonyms.append(ant.name())
+    print(word, set(antonyms))
+```
+
+
+```{python}
+print(wn.synset("tree.n.01").part_meronyms())
+print(wn.synset("hand.n.01").part_meronyms())   
+```
+
+
+```{python}
+cat = wn.synset("cat.n.01")        # the feline, not cat.n.03!
+mouse = wn.synset("mouse.n.01")    # the rodent, not the computer mouse
+print(cat.wup_similarity(mouse))
+
+queen = wn.synset("queen.n.02")    # a female sovereign ruler
+king = wn.synset("king.n.01")      # a male sovereign
+print(queen.wup_similarity(king))
+```
+
+
+```{python}
+
+```
+
+
+```{python}
+
+```
+

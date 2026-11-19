@@ -1,6 +1,10 @@
 import os
 import re
 import pandas as pd
+import unicodedata
+from nltk.corpus import wordnet as wn
+import spacy
+nlp_it = spacy.load("it_core_news_sm")
 
 HERE = os.path.dirname(__file__)   # the folder lin301.py lives in: data/
 
@@ -74,9 +78,9 @@ def add_columns(df):
     df["is_ly"] = df["word"].str.endswith("ly")
     return df
 
-def book_to_spacy_df(filename, label, nlp):
+def book_to_spacy_df(filename, label, nlp, chapter_word="CHAPTER"):
     text = load_text(filename)
-    chapters = re.split(r"(?im)^CHAPTER\s+(?:[IVXLCDM]+|\d+)\b", text)
+    chapters = re.split(r"(?m)^" + chapter_word + r"\b.*$", text)
     chapters = chapters[1:]
     rows = []
     chapter_num = 0
@@ -91,6 +95,7 @@ def book_to_spacy_df(filename, label, nlp):
                     rows.append({"word": token.text.lower(),
                                  "lemma": token.lemma_.lower(),
                                  "pos": token.pos_,
+                                 "morph": str(token.morph),
                                  "is_stop": token.is_stop,
                                  "sentence": sentence_num,
                                  "chapter": chapter_num})
@@ -120,6 +125,28 @@ def book_to_svo_df(filename, label, nlp):
     df["text"] = label
     return df
 #example of importing below
+def is_a(word, category, lang="eng"):
+    for synset in wn.synsets(word, pos=wn.NOUN, lang=lang):
+        for path in synset.hypernym_paths():
+            if category in path:
+                return True
+    return False
+# food = wn.synset("food.n.01")
+# print(is_a("soup", food))
+# print(is_a("hatter", food))
+def script_of(char):
+    return unicodedata.name(char).split()[0]
+
+#print(script_of("γ"), script_of("猫"), script_of("は"))
+#  ja = "猫はコウモリを食べるの？"   # 'Do cats eat bats?'
+
+# rows = []
+# for c in ja:
+#     if c.isalpha():
+#         rows.append({"char": c, "script": script_of(c)})
+
+# pd.DataFrame(rows).groupby("script").size()
+#---#
 
 #import sys
 #sys.path.append("../../../data")   # look for files in data/, too

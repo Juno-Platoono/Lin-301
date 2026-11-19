@@ -1,0 +1,92 @@
+```{python}
+import sys
+from lin301 import *
+
+import spacy
+nlp = spacy.load("en_core_web_sm")
+
+import nltk
+nltk.download("wordnet")
+from nltk.corpus import wordnet as wn
+```
+
+```{python}
+with open("y_gododdin.txt", "r", encoding="utf-8") as f:
+    raw_text = f.read()
+```
+
+```{python}
+raw_text[:500]
+```
+
+```{python}
+words = re.split(r"[\W_]+", raw_text.lower())
+words = [w for w in words if w != ""]
+```
+
+```{python}
+words[:500]
+```
+
+```{python}
+
+chapters = re.split(r"(?im)^[IVXLCDM]+\.", raw_text)
+
+rows = []
+chapter_num = 0
+for chapter in chapters:
+    chapter_num += 1
+    words = re.split(r"[\W_]+", chapter.lower())
+    words = [w for w in words if w != ""]
+    for w in words:
+        rows.append({"word": w, "section": chapter_num,})
+df = pd.DataFrame(rows)
+df["text"] = "Y Gododdin"
+```
+
+
+
+```{python}
+def contains_ll(w):
+    return "ll" in w
+
+df["contains_ll"] = df["word"].apply(contains_ll)
+```
+
+```{python}
+print(df.head())
+print(df.tail())
+```
+
+```{python}
+df.to_csv("project2_murphy_david.csv", index=False, encoding="utf-8-sig")
+```
+```{python}
+check = pd.read_csv("project2_murphy_david.csv")
+print(len(df), len(check))
+check.head()
+```
+The Raw Data
+
+What’s in your raw file, and where did it come from? Include the link from Component 1.
+    I will be using an excerpt from ‘Y Gododdin’ a middle welsh poem about a Saxon defeat of the Britons during the battle of Cattraith, ca. 600 CE. The full poem is quite long so I will be using just the first 18 sections (around 968 words). I was able to find a transcription online here (https://www.maryjones.us/ctexts/a01w.html) that I can easily copy into a .txt file. For a more serious citation, the text appears in The Four Ancient Books of Wales. ed. by William F. Skene. Edinburgh: Edmonston and Douglas, 1868.(https://archive.org/details/fourancientbooks01skenuoft/mode/2up)
+Did your dataset change at all since Component 1 (a different source, a smaller excerpt, an added text)? If so, why?
+    I had to add a period after each section header to help with sorting.
+
+The Clean Table
+
+What does one row represent?
+    one row represents one word in the text
+What are your columns? Give a one-line description of each.
+    word - the word
+    section - the section of the text in which it apears
+    text - its all from Y Gododdin
+    contains_ll -  does the word contain ll
+About how many rows are there?
+    4655
+Still Messy
+
+What problems are left in your data that you’ll need to deal with before or during Component 3?
+    id like to have more information about the 'll's and the characters that surround them.
+Is there anything you had to throw away that you wish you could have kept?
+    no
