@@ -1,3 +1,24 @@
 ```{python}
+def is_vowel(letter):
+    if letter in ["a", "e","i," "o","u", "ā", "ē", "ī", "ō", "ū"]:
+        return True
+    else:
+        return False
+```
 
+```{python}
+def cv_pattern(word):
+    cv_pat=("")
+    for w in word:
+        if is_vowel(w) == True:
+            cv_pat = cv_pat + "V"
+        else:
+            cv_pat = cv_pat + "C"
+    return cv_pat
+
+```
+
+
+```{python}
+cv_pattern("catad")
 ```

@@ -3,6 +3,7 @@ the text is episode 7 season one of game of thrones. "you win or you die". I got
 ```{python}
 from collections import Counter
 import re
+import pandas as pd
 
 with open("hw5_raw.txt", "r", encoding="utf-8") as f:
     agot_lines = f.read()
@@ -10,7 +11,71 @@ with open("hw5_raw.txt", "r", encoding="utf-8") as f:
 agot_list = re.split(r"[\W]+", agot_lines)
 agot_list = [w for w in agot_list if w != ""]
 
-print(agot_list[0])
-print(agot_lines[0])
+print(agot_list[0:20])
+print(agot_lines[0:20])
 
 ```
+import and clean stuff
+```{python}
+data = []
+line_number = 0
+```
+make empty bits to fill up with info
+```{python}
+for text in agot_lines.splitlines():
+    text = text.strip()
+    if text != "":
+        words = text.split()
+        if words[0].endswith(":"):
+            speaker = words[0].strip(":")
+            diolauge = " ".join(words[1:])
+
+            if diolauge != "":
+                if diolauge.startswith("["):
+                    if "]" in diolauge:
+                        diolauge = " ".join(diolauge.split("]")[1:])
+
+                if diolauge != "" and not diolauge.startswith("["):
+                    line_number += 1
+                    data.append({ "line": diolauge, "speaker": speaker, "line_number": line_number})
+```
+this bit takes the lines, ignores empty ones, and splits up by speaker. i did this by checking for when : was used. then counted which line it was by incrementing line_number.
+```{python}
+df = pd.DataFrame(data)
+```
+make a dataframe
+```{python}
+print(df.head(10))
+```
+check to see if the dataframe is working
+```{python}
+df["line_length"] = df["line"].str.len()
+
+df["is_question"] = df["line"].str.endswith("?")
+
+df["mentions_dragon"] = df["line"].str.contains("dragon")
+```
+add some stuff to the dataframe
+```{python}
+print(df.head(20))
+```
+check to see if it was added properly
+```{python}
+df.to_csv("hw5_murphy_david.csv", index=False)
+```
+save as csv
+```{python}
+df_loaded = pd.read_csv("hw5_murphy_david.csv")
+```
+load back the csv to check it
+```{python}
+print("# of rows:", len(df_loaded))
+```
+```{python}
+print(df_loaded.head(10))
+```
+check it
+
+
+
+one row of the table is one line of dialogue. i decided not to try and look at stage directions because it was smoother to just focus on spoken lines. its funny to see how the indexing number and line number are off, obviously they would be because indexing starts at zero but still. this is a great episode, charles dance is so good as tywin, it could have been so good i wish they didnt give up in the last three seasons.

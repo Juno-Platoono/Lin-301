@@ -1,0 +1,236 @@
+```{python}
+import sys
+from lin301 import *
+
+import spacy
+nlp = spacy.load("en_core_web_sm")
+
+import nltk
+nltk.download("wordnet")
+from nltk.corpus import wordnet as wn
+```
+
+```{python}
+import re
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("project2_murphy_david.csv")
+
+print(len(df))
+df.head()
+```
+find how common l is in comparison to ll
+
+
+```{python}
+# Count words containing exactly one l
+l_amount = df["contains_one_l"].sum()
+
+# Count words containing ll
+ll_amount = df["contains_ll"].sum()
+
+print("Words containing l:", l_amount)
+print("Words containing ll:", ll_amount)
+```
+
+```{python}
+total_words = len(df)
+
+l_freq = (l_amount / total_words) * 100
+ll_freq = (ll_amount / total_words) * 100
+
+print("Single l frequency:", round(l_freq, 2), "%")
+print("Double ll frequency:", round(ll_freq, 2), "%")
+```
+
+```{python}
+import matplotlib.pyplot as plt
+
+labels = ["Single l", "Double ll"]
+frequencies = [l_amount, ll_amount]
+
+plt.bar(labels, frequencies)
+plt.title("Frequency of Single l vs. Double ll in Y Gododdin")
+plt.ylabel("Number of Words")
+plt.xlabel("Letter Pattern")
+plt.show()
+```
+
+```{python}
+from collections import Counter
+
+l_context = []
+
+for word in df["word"]:
+    if word.count("l") == 1:
+        i = word.index("l")
+
+        before = word[i-1] if i > 0 else "START"
+        after = word[i+1] if i < len(word)-1 else "END"
+
+        l_context.append((before, after))
+
+single_l_freq = Counter(l_context)
+
+print(single_l_freq.most_common(20))
+```
+
+```{python}
+ll_context = []
+
+for word in df["word"]:
+    if "ll" in word:
+        i = word.index("ll")
+
+        before = word[i-1] if i > 0 else "START"
+        after = word[i+2] if i+2 < len(word) else "END"
+
+        ll_context.append((before, after))
+
+double_l_freq = Counter(ll_context)
+
+print(double_l_freq.most_common(20))
+```
+
+```{python}
+def get_pattern(before, after):
+    vowels = "aeiouy"
+
+    before_type = "#" if before == "START" else ("V" if before in vowels else "C")
+    after_type = "#" if after == "END" else ("V" if after in vowels else "C")
+
+    return before_type + "C" + after_type
+```
+
+```{python}
+l_envi_df = pd.DataFrame(
+    [
+        {"Before": before, "After": after,"Pattern": get_pattern(before, after), "Frequency": count}
+        for (before, after), count in single_l_freq.most_common(20)
+    ]
+)
+
+ll_envi_df = pd.DataFrame(
+    [
+        {"Before": before, "After": after,"Pattern": get_pattern(before, after), "Frequency": count}
+        for (before, after), count in double_l_freq.most_common(20)
+    ]
+)
+
+print("Single l Environments:")
+display(l_envi_df)
+
+print("Double ll Environments:")
+display(ll_envi_df)
+```
+
+```{python}
+
+```
+
+
+```{python}
+# Count letters before single l and double ll
+before_l = Counter()
+before_ll = Counter()
+
+for (before, after), count in single_l_freq.items():
+    before_l[before] += count
+
+for (before, after), count in double_l_freq.items():
+    before_ll[before] += count
+
+# Combine the frequencies into one dataframe
+comparison_df = pd.DataFrame({
+    "Single l": before_l,
+    "Double ll": before_ll
+}).fillna(0)
+
+# Create grouped bar chart
+comparison_df.plot(
+    kind="bar",
+    color=["blue", "red"],
+    figsize=(12, 6),
+    width=0.8
+)
+
+plt.title("Letters Before Single l vs. Double ll in Y Gododdin")
+plt.xlabel("Preceding Letter")
+plt.ylabel("Frequency")
+plt.xticks(rotation=0)
+plt.legend(title="Letter Pattern")
+plt.tight_layout()
+plt.show()
+```
+
+```{python}
+# Count letters after single l and double ll
+after_l = Counter()
+after_ll = Counter()
+
+for (before, after), count in single_l_freq.items():
+    after_l[after] += count
+
+for (before, after), count in double_l_freq.items():
+    after_ll[after] += count
+
+# Combine frequencies into one dataframe
+after_comparison_df = pd.DataFrame({
+    "Single l": after_l,
+    "Double ll": after_ll
+}).fillna(0)
+
+# Create grouped bar chart
+after_comparison_df.plot(
+    kind="bar",
+    color=["blue", "red"],
+    figsize=(12, 6),
+    width=0.8
+)
+
+plt.title("Letters After Single l vs. Double ll in Y Gododdin")
+plt.xlabel("Following Letter")
+plt.ylabel("Frequency")
+plt.xticks(rotation=0)
+plt.legend(title="Letter Pattern")
+plt.tight_layout()
+plt.show()
+```
+
+```{python}
+# Count phonological patterns
+l_patterns = Counter()
+ll_patterns = Counter()
+
+for (before, after), count in single_l_freq.items():
+    pattern = get_pattern(before, after)
+    l_patterns[pattern] += count
+
+for (before, after), count in double_l_freq.items():
+    pattern = get_pattern(before, after)
+    ll_patterns[pattern] += count
+
+# Combine into dataframe
+pattern_comparison = pd.DataFrame({
+    "Single l": l_patterns,
+    "Double ll": ll_patterns
+}).fillna(0)
+
+display(pattern_comparison)
+
+# Plot
+pattern_comparison.plot(
+    kind="bar",
+    figsize=(10, 6),
+    color=["blue", "red"]
+)
+
+plt.title("Phonological Environments of Single l vs. Double ll")
+plt.xlabel("Phonological Environment")
+plt.ylabel("Frequency")
+plt.xticks(rotation=0)
+plt.legend(title="Letter Pattern")
+plt.tight_layout()
+plt.show()
+```

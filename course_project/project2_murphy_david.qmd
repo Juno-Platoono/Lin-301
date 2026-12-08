@@ -52,7 +52,13 @@ def contains_ll(w):
 
 df["contains_ll"] = df["word"].apply(contains_ll)
 ```
+```{python}
+def contains_l(w):
+    return w.count("l") == 1
 
+df["contains_one_l"] = df["word"].apply(contains_l)
+
+```
 ```{python}
 print(df.head())
 print(df.tail())

@@ -1,0 +1,330 @@
+---
+title: "Tea Talk, Part 2: Plurals and Parties"
+author: "Dr. Mabel Hatter, University of Wonderland"
+format:
+  pdf:
+    documentclass: scrartcl
+    papersize: letter
+    fontsize: 12pt
+    geometry: margin=1in
+    pdf-engine: xelatex
+    keep-tex: true        # keep the .tex file Quarto writes, so you can look at it
+    # Charis SIL has every IPA symbol. The font files are in the fonts/ folder,
+    # so this works even if Charis SIL isn't installed on your computer.
+    mainfont: CharisSIL
+    mainfontoptions:
+      - Path=fonts/
+      - Extension=.ttf
+      - UprightFont=*-Regular
+      - BoldFont=*-Bold
+      - ItalicFont=*-Italic
+      - BoldItalicFont=*-BoldItalic
+    # A code font with IPA, too, for the code and its output
+    monofont: DejaVuSansMono
+    monofontoptions:
+      - Path=fonts/
+      - Extension=.ttf
+      - UprightFont=*
+      - BoldFont=*-Bold
+      - Scale=0.85
+    # The same packages as in my squib (Day 39). gb4e still goes LAST!
+    include-in-header:
+      text: |
+        \usepackage{phonrule}
+        \usepackage{forest}
+        \forestset{
+          dep tree/.style={baseline, for tree={align=center, font=\small, s sep=8mm, l sep=10mm}},
+          dep/.style={edge label={node[midway, fill=white, inner sep=1pt, font=\footnotesize\itshape]{#1}}}
+        }
+        \usepackage{gb4e}
+        \noautomath
+jupyter: python3
+editor: source
+---
+
+In my squib, I wrote about English plurals and drew trees by hand. Here, Python finds the data in *Alice's Adventures in Wonderland*, does the counting, and **writes the LaTeX for me**.
+
+```{python}
+import sys
+sys.path.append("../../../data")
+from lin301 import *
+
+import spacy
+nlp = spacy.load("en_core_web_sm")
+```
+
+# Plurals in *Alice*
+
+The English plural suffix has three pronunciations: [s] in *cats*, [z] in *dogs*, and [ɪz] in *roses*. Which one you get depends on the **last sound of the noun**. Does that hold for every plural in *Alice*?
+
+## Step 1: Find the Plurals
+
+`book_to_spacy_df()` gives me every word in the book, with its lemma and its morphology. A plural noun has `Number=Plur` in its morphology, and its **lemma** is the singular. I only want each plural once, and only the ones that are different from their singular (not *sheep*):
+
+```{python}
+df = book_to_spacy_df("alice.txt", "alice", nlp)
+
+is_plural = df["morph"].str.contains("Number=Plur")
+plurals = df[(df["pos"] == "NOUN") & is_plural]
+plurals = plurals[plurals["word"] != plurals["lemma"]]
+
+pairs = plurals.groupby(["word", "lemma"]).size().reset_index(name="count")
+print(len(pairs))
+print(pairs.head())
+```
+
+## Step 2: How Are They Pronounced?
+
+The **CMU Pronouncing Dictionary** gives the pronunciation of about 130,000 English words, in a code called ARPAbet. (To get it: `nltk.download("cmudict")`.) Some words have more than one pronunciation, so the dictionary gives a **list** of them:
+
+```{python}
+from nltk.corpus import cmudict
+cmu = cmudict.dict()
+
+print(cmu["cups"])
+print(cmu["mugs"])
+print(cmu["roses"])
+print(cmu["feet"])
+```
+
+The numbers on the vowels mark stress (1 = stressed, 0 = unstressed).
+
+## Step 3: Which Suffix Did Each Plural Get?
+
+I compare the plural with its singular. If the plural is the singular plus `S`, the suffix is [s]; plus `Z`, it's [z]; plus a vowel and `Z`, it's [ɪz]. Anything else is **irregular** (*feet*). I check every pronunciation of both words, in case there's more than one.
+
+```{python}
+def plural_suffix(plural, singular):
+    """Which suffix does this plural have: s, z, iz, or irregular?"""
+    for p in cmu[plural]:
+        for s in cmu[singular]:
+            if p[:-1] == s and p[-1] == "S":
+                return "s"
+            if p[:-1] == s and p[-1] == "Z":
+                return "z"
+            if p[:-2] == s and p[-2] in ["IH0", "AH0"] and p[-1] == "Z":
+                return "iz"
+    return "irregular"
+```
+
+Then I sort the **last sound of the singular** into three groups:
+
+```{python}
+sibilants = ["S", "Z", "SH", "ZH", "CH", "JH"]
+voiceless = ["P", "T", "K", "F", "TH"]
+
+def last_sound(singular):
+    """Is the last sound of this word a sibilant, voiceless, or voiced?"""
+    sound = cmu[singular][0][-1]
+    sound = re.sub(r"\d", "", sound)     # take off the stress number
+    if sound in sibilants:
+        return "sibilant"
+    if sound in voiceless:
+        return "voiceless"
+    return "voiced"
+```
+
+Not every word in *Alice* is in the dictionary (*Dinah's*, *Gryphon*...), so I keep only the ones that are:
+
+```{python}
+in_cmu = pairs["word"].isin(cmu.keys()) & pairs["lemma"].isin(cmu.keys())
+pairs = pairs[in_cmu].copy()
+
+pairs["suffix"] = [plural_suffix(w, l)
+                   for w, l in zip(pairs["word"], pairs["lemma"])]
+pairs["last_sound"] = [last_sound(l) for l in pairs["lemma"]]
+print(pairs.head(8))
+```
+
+## Step 4: Count
+
+```{python}
+regular = pairs[pairs["suffix"] != "irregular"]
+counts = pd.crosstab(regular["last_sound"], regular["suffix"])
+print(counts)
+```
+
+## Step 5: Python Writes the Table
+
+Now, instead of copying those numbers into a `tabular` by hand, I have Python **print** the LaTeX. `#| output: asis` tells Quarto to paste what's printed straight into the PDF, so LaTeX reads it as code.
+
+```{python}
+#| output: asis
+print(r"\begin{center}")
+print(r"\begin{tabular}{lrrr}")
+print(r"\hline")
+print(r"Singular ends in & [s] & [z] & [ɪz] \\")
+print(r"\hline")
+for sound in ["voiceless", "voiced", "sibilant"]:
+    row = [sound]
+    for suffix in ["s", "z", "iz"]:
+        row.append(str(counts.loc[sound, suffix]))
+    print(" & ".join(row) + r" \\")
+print(r"\hline")
+print(r"\end{tabular}")
+print(r"\captionof{table}{The plural suffix in \textit{Alice}, by the last sound}")
+print(r"\label{tab:plurals}")
+print(r"\end{center}")
+```
+
+## Step 6: Python Writes the Examples
+
+For examples, I want **IPA**, not ARPAbet. So I make a dictionary from each ARPAbet symbol to an IPA symbol:
+
+```{python}
+arpabet_to_ipa = {
+    "AA": "ɑ", "AE": "æ", "AH": "ʌ", "AH0": "ə", "AO": "ɔ", "AW": "aʊ",
+    "AY": "aɪ", "B": "b", "CH": "tʃ", "D": "d", "DH": "ð", "EH": "ɛ",
+    "ER": "ɝ", "ER0": "ɚ", "EY": "eɪ", "F": "f", "G": "ɡ", "HH": "h",
+    "IH": "ɪ", "IY": "i", "JH": "dʒ", "K": "k", "L": "l", "M": "m",
+    "N": "n", "NG": "ŋ", "OW": "oʊ", "OY": "ɔɪ", "P": "p", "R": "ɹ",
+    "S": "s", "SH": "ʃ", "T": "t", "TH": "θ", "UH": "ʊ", "UW": "u",
+    "V": "v", "W": "w", "Y": "j", "Z": "z", "ZH": "ʒ"}
+
+def to_ipa(word):
+    """The first CMU pronunciation of a word, in IPA."""
+    ipa = ""
+    for sound in cmu[word][0]:
+        if sound in arpabet_to_ipa:          # AH0 and ER0 have their own
+            ipa = ipa + arpabet_to_ipa[sound]
+        else:                                # the rest: drop the stress
+            ipa = ipa + arpabet_to_ipa[re.sub(r"\d", "", sound)]
+    return ipa
+
+print(to_ipa("cups"), to_ipa("roses"))
+```
+
+The examples are the **most frequent** plural with each suffix in the book:
+
+```{python}
+#| output: asis
+print(r"\begin{exe}")
+print(r"\ex \label{ex:plurals}")
+print(r"\begin{xlist}")
+for suffix in ["s", "z", "iz"]:
+    these = regular[regular["suffix"] == suffix]
+    top = these.sort_values("count", ascending=False).iloc[0]
+    print(r"\ex \textit{" + top["word"] + "} [" + to_ipa(top["word"]) + "]")
+print(r"\end{xlist}")
+print(r"\end{exe}")
+```
+
+## What It Shows
+
+Table \ref{tab:plurals} is about as clean as linguistic data gets. Every singular that ends in a voiceless sound takes [s], every one that ends in a voiced sound takes [z], and every one that ends in a sibilant takes [ɪz], as in (\ref{ex:plurals}). The three suffixes are in **complementary distribution**. Two rules do the work: insert a vowel between two sibilants (\ref{ex:epenthesis}), then make the suffix agree in voicing with the sound before it (\ref{ex:agree}).
+
+\begin{exe}
+  \ex \phonb{∅}{ɪ}{[+sibilant]}{z} \label{ex:epenthesis}
+  \ex \phonl{\phonfeat{$-$sonorant}}{[$\alpha$voice]}{\phonfeat{$-$sonorant \\ $\alpha$voice}} \label{ex:agree}
+\end{exe}
+
+But not every plural is regular:
+
+```{python}
+#| output: asis
+irregular = pairs[pairs["suffix"] == "irregular"]
+words = [r"\textit{" + w + "}" for w in irregular["word"]]
+print("The irregular ones are " + ", ".join(words) + ".")
+```
+
+Most of these are real irregulars: some change the vowel (*feet*, *mice*, *men*), and some **voice** a final [f] or [θ] (*leaves*, *mouths*), an old pattern that English is slowly losing. But one is spaCy's mistake. In *Alice*, *axes* are the kind you chop with (*Talking of axes, chop off her head!*), but spaCy thinks the singular is *axis*. **Always check your data!**
+
+# Sentences at the Tea Party
+
+## Step 1: Count the Dependencies
+
+Chapter 7, "A Mad Tea-Party", is mostly conversation. What kinds of dependencies does spaCy find in it? `load_text()` gives me the book; I split it into chapters the same way `book_to_spacy_df()` does:
+
+```{python}
+text = load_text("alice.txt")
+chapters = re.split(r"(?m)^CHAPTER\b.*$", text)[1:]
+tea_party = nlp(chapters[6])   # Chapter 7 is number 6: Python counts from 0
+
+labels = [token.dep_ for token in tea_party if token.is_alpha]
+label_counts = pd.Series(labels).value_counts()
+print(label_counts.head(8))
+```
+
+spaCy's `spacy.explain()` says what each label means, so I can put that in the table too:
+
+```{python}
+#| output: asis
+print(r"\begin{center}")
+print(r"\begin{tabular}{llr}")
+print(r"\hline")
+print(r"Label & Meaning & Count \\")
+print(r"\hline")
+for label in label_counts.index[:8]:
+    meaning = spacy.explain(label)
+    count = str(label_counts[label])
+    print(label + " & " + meaning + " & " + count + r" \\")
+print(r"\hline")
+print(r"\end{tabular}")
+print(r"\captionof{table}{The eight most frequent dependencies in Chapter 7}")
+print(r"\label{tab:deps}")
+print(r"\end{center}")
+```
+
+There are so many subjects (`nsubj`) in Table \ref{tab:deps} because every line of dialogue comes with *said the Hatter* or *said Alice*.
+
+## Step 2: Find Some Short Sentences
+
+To draw trees, I want short sentences about the Hatter. Python finds the candidates; then **I** choose:
+
+```{python}
+for sentence in tea_party.sents:
+    words = [token for token in sentence if token.is_alpha]
+    if 4 <= len(words) <= 7 and "Alice" in sentence.text:
+        print(sentence.text.strip())
+```
+
+## Step 3: Python Writes the Trees
+
+This is the function from class. A tree is made of smaller trees, so `forest_node()` builds one word's node, and then **calls itself** for each word that depends on it.
+
+```{python}
+def latex_escape(text):
+    """Make a string safe to paste into LaTeX."""
+    replacements = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%",
+                    "$": r"\$", "#": r"\#", "_": r"\_", "{": r"\{",
+                    "}": r"\}", "~": r"\textasciitilde{}", "^": r"\^{}"}
+    return "".join(replacements.get(char, char) for char in text)
+
+
+def forest_node(token):
+    """Write one word, and everything that depends on it, as forest code."""
+    word = latex_escape(token.text)
+    pos = token.pos_.lower()
+    # the word, with its POS below it:
+    node = "[{" + word + r"\\\textsc{" + pos + "}}"
+    if token.dep_ != "ROOT":
+        node = node + ", dep=" + token.dep_      # the label above the word
+    for child in token.children:
+        if child.dep_ != "punct":                # leave out punctuation
+            node = node + " " + forest_node(child)   # it calls itself!
+    return node + "]"
+
+
+def draw_tree(sentence):
+    """Parse a sentence with spaCy, and return a whole forest tree."""
+    doc = nlp(sentence)
+    root = [token for token in doc if token.dep_ == "ROOT"][0]
+    return (r"\begin{forest} dep tree" + "\n"
+            + forest_node(root) + "\n"
+            + r"\end{forest}")
+```
+
+Each tree goes in a numbered example, so I can refer to it:
+
+```{python}
+#| output: asis
+chosen = ["the Hatter said, turning to Alice again.",
+          "A bright idea came into Alice’s head."]
+
+print(r"\begin{exe}")
+for sentence in chosen:
+    print(r"\ex " + draw_tree(sentence))
+print(r"\end{exe}")
+```
+
+In the second tree, *said* is the root, and the whole quotation, *your hair wants cutting*, is its clausal complement (`ccomp`). That's why there are so many `ccomp`s in Table \ref{tab:deps}: in a dialogue, every quotation is one.

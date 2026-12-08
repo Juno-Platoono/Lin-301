@@ -1,0 +1,719 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  12pt,
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[Path=fonts/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]{CharisSIL}
+  \setmonofont[Path=fonts/,Extension=.ttf,UprightFont=*,BoldFont=*-Bold,Scale=0.85]{DejaVuSansMono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\usepackage{phonrule}
+\usepackage{forest}
+\forestset{
+  dep tree/.style={baseline, for tree={align=center, font=\small, s sep=8mm, l sep=10mm}},
+  dep/.style={edge label={node[midway, fill=white, inner sep=1pt, font=\footnotesize\itshape]{#1}}}
+}
+\usepackage{gb4e}
+\noautomath
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Tea Talk{,} Part 2: Plurals and Parties},
+  pdfauthor={Dr.~Mabel Hatter, University of Wonderland},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Tea Talk, Part 2: Plurals and Parties}
+\author{Dr.~Mabel Hatter, University of Wonderland}
+\date{}
+\begin{document}
+\maketitle
+
+
+In my squib, I wrote about English plurals and drew trees by hand. Here,
+Python finds the data in \emph{Alice's Adventures in Wonderland}, does
+the counting, and \textbf{writes the LaTeX for me}.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ImportTok{import}\NormalTok{ sys}
+\NormalTok{sys.path.append(}\StringTok{"../../../data"}\NormalTok{)}
+\ImportTok{from}\NormalTok{ lin301 }\ImportTok{import} \OperatorTok{*}
+
+\ImportTok{import}\NormalTok{ spacy}
+\NormalTok{nlp }\OperatorTok{=}\NormalTok{ spacy.load(}\StringTok{"en\_core\_web\_sm"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\section{\texorpdfstring{Plurals in
+\emph{Alice}}{Plurals in Alice}}\label{plurals-in-alice}
+
+The English plural suffix has three pronunciations: {[}s{]} in
+\emph{cats}, {[}z{]} in \emph{dogs}, and {[}ɪz{]} in \emph{roses}. Which
+one you get depends on the \textbf{last sound of the noun}. Does that
+hold for every plural in \emph{Alice}?
+
+\subsection{Step 1: Find the Plurals}\label{step-1-find-the-plurals}
+
+\texttt{book\_to\_spacy\_df()} gives me every word in the book, with its
+lemma and its morphology. A plural noun has \texttt{Number=Plur} in its
+morphology, and its \textbf{lemma} is the singular. I only want each
+plural once, and only the ones that are different from their singular
+(not \emph{sheep}):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df }\OperatorTok{=}\NormalTok{ book\_to\_spacy\_df(}\StringTok{"alice.txt"}\NormalTok{, }\StringTok{"alice"}\NormalTok{, nlp)}
+
+\NormalTok{is\_plural }\OperatorTok{=}\NormalTok{ df[}\StringTok{"morph"}\NormalTok{].}\BuiltInTok{str}\NormalTok{.contains(}\StringTok{"Number=Plur"}\NormalTok{)}
+\NormalTok{plurals }\OperatorTok{=}\NormalTok{ df[(df[}\StringTok{"pos"}\NormalTok{] }\OperatorTok{==} \StringTok{"NOUN"}\NormalTok{) }\OperatorTok{\&}\NormalTok{ is\_plural]}
+\NormalTok{plurals }\OperatorTok{=}\NormalTok{ plurals[plurals[}\StringTok{"word"}\NormalTok{] }\OperatorTok{!=}\NormalTok{ plurals[}\StringTok{"lemma"}\NormalTok{]]}
+
+\NormalTok{pairs }\OperatorTok{=}\NormalTok{ plurals.groupby([}\StringTok{"word"}\NormalTok{, }\StringTok{"lemma"}\NormalTok{]).size().reset\_index(name}\OperatorTok{=}\StringTok{"count"}\NormalTok{)}
+\BuiltInTok{print}\NormalTok{(}\BuiltInTok{len}\NormalTok{(pairs))}
+\BuiltInTok{print}\NormalTok{(pairs.head())}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+251
+         word      lemma  count
+0  adventures  adventure      6
+1        airs        air      1
+2     animals     animal      4
+3     answers     answer      1
+4      apples      apple      2
+\end{verbatim}
+
+\subsection{Step 2: How Are They
+Pronounced?}\label{step-2-how-are-they-pronounced}
+
+The \textbf{CMU Pronouncing Dictionary} gives the pronunciation of about
+130,000 English words, in a code called ARPAbet. (To get it:
+\texttt{nltk.download("cmudict")}.) Some words have more than one
+pronunciation, so the dictionary gives a \textbf{list} of them:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ImportTok{from}\NormalTok{ nltk.corpus }\ImportTok{import}\NormalTok{ cmudict}
+\NormalTok{cmu }\OperatorTok{=}\NormalTok{ cmudict.}\BuiltInTok{dict}\NormalTok{()}
+
+\BuiltInTok{print}\NormalTok{(cmu[}\StringTok{"cups"}\NormalTok{])}
+\BuiltInTok{print}\NormalTok{(cmu[}\StringTok{"mugs"}\NormalTok{])}
+\BuiltInTok{print}\NormalTok{(cmu[}\StringTok{"roses"}\NormalTok{])}
+\BuiltInTok{print}\NormalTok{(cmu[}\StringTok{"feet"}\NormalTok{])}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[['K', 'AH1', 'P', 'S']]
+[['M', 'AH1', 'G', 'Z']]
+[['R', 'OW1', 'Z', 'IH0', 'Z']]
+[['F', 'IY1', 'T']]
+\end{verbatim}
+
+The numbers on the vowels mark stress (1 = stressed, 0 = unstressed).
+
+\subsection{Step 3: Which Suffix Did Each Plural
+Get?}\label{step-3-which-suffix-did-each-plural-get}
+
+I compare the plural with its singular. If the plural is the singular
+plus \texttt{S}, the suffix is {[}s{]}; plus \texttt{Z}, it's {[}z{]};
+plus a vowel and \texttt{Z}, it's {[}ɪz{]}. Anything else is
+\textbf{irregular} (\emph{feet}). I check every pronunciation of both
+words, in case there's more than one.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{def}\NormalTok{ plural\_suffix(plural, singular):}
+    \CommentTok{"""Which suffix does this plural have: s, z, iz, or irregular?"""}
+    \ControlFlowTok{for}\NormalTok{ p }\KeywordTok{in}\NormalTok{ cmu[plural]:}
+        \ControlFlowTok{for}\NormalTok{ s }\KeywordTok{in}\NormalTok{ cmu[singular]:}
+            \ControlFlowTok{if}\NormalTok{ p[:}\OperatorTok{{-}}\DecValTok{1}\NormalTok{] }\OperatorTok{==}\NormalTok{ s }\KeywordTok{and}\NormalTok{ p[}\OperatorTok{{-}}\DecValTok{1}\NormalTok{] }\OperatorTok{==} \StringTok{"S"}\NormalTok{:}
+                \ControlFlowTok{return} \StringTok{"s"}
+            \ControlFlowTok{if}\NormalTok{ p[:}\OperatorTok{{-}}\DecValTok{1}\NormalTok{] }\OperatorTok{==}\NormalTok{ s }\KeywordTok{and}\NormalTok{ p[}\OperatorTok{{-}}\DecValTok{1}\NormalTok{] }\OperatorTok{==} \StringTok{"Z"}\NormalTok{:}
+                \ControlFlowTok{return} \StringTok{"z"}
+            \ControlFlowTok{if}\NormalTok{ p[:}\OperatorTok{{-}}\DecValTok{2}\NormalTok{] }\OperatorTok{==}\NormalTok{ s }\KeywordTok{and}\NormalTok{ p[}\OperatorTok{{-}}\DecValTok{2}\NormalTok{] }\KeywordTok{in}\NormalTok{ [}\StringTok{"IH0"}\NormalTok{, }\StringTok{"AH0"}\NormalTok{] }\KeywordTok{and}\NormalTok{ p[}\OperatorTok{{-}}\DecValTok{1}\NormalTok{] }\OperatorTok{==} \StringTok{"Z"}\NormalTok{:}
+                \ControlFlowTok{return} \StringTok{"iz"}
+    \ControlFlowTok{return} \StringTok{"irregular"}
+\end{Highlighting}
+\end{Shaded}
+
+Then I sort the \textbf{last sound of the singular} into three groups:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{sibilants }\OperatorTok{=}\NormalTok{ [}\StringTok{"S"}\NormalTok{, }\StringTok{"Z"}\NormalTok{, }\StringTok{"SH"}\NormalTok{, }\StringTok{"ZH"}\NormalTok{, }\StringTok{"CH"}\NormalTok{, }\StringTok{"JH"}\NormalTok{]}
+\NormalTok{voiceless }\OperatorTok{=}\NormalTok{ [}\StringTok{"P"}\NormalTok{, }\StringTok{"T"}\NormalTok{, }\StringTok{"K"}\NormalTok{, }\StringTok{"F"}\NormalTok{, }\StringTok{"TH"}\NormalTok{]}
+
+\KeywordTok{def}\NormalTok{ last\_sound(singular):}
+    \CommentTok{"""Is the last sound of this word a sibilant, voiceless, or voiced?"""}
+\NormalTok{    sound }\OperatorTok{=}\NormalTok{ cmu[singular][}\DecValTok{0}\NormalTok{][}\OperatorTok{{-}}\DecValTok{1}\NormalTok{]}
+\NormalTok{    sound }\OperatorTok{=}\NormalTok{ re.sub(}\VerbatimStringTok{r"}\DecValTok{\textbackslash{}d}\VerbatimStringTok{"}\NormalTok{, }\StringTok{""}\NormalTok{, sound)     }\CommentTok{\# take off the stress number}
+    \ControlFlowTok{if}\NormalTok{ sound }\KeywordTok{in}\NormalTok{ sibilants:}
+        \ControlFlowTok{return} \StringTok{"sibilant"}
+    \ControlFlowTok{if}\NormalTok{ sound }\KeywordTok{in}\NormalTok{ voiceless:}
+        \ControlFlowTok{return} \StringTok{"voiceless"}
+    \ControlFlowTok{return} \StringTok{"voiced"}
+\end{Highlighting}
+\end{Shaded}
+
+Not every word in \emph{Alice} is in the dictionary (\emph{Dinah's},
+\emph{Gryphon}\ldots), so I keep only the ones that are:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{in\_cmu }\OperatorTok{=}\NormalTok{ pairs[}\StringTok{"word"}\NormalTok{].isin(cmu.keys()) }\OperatorTok{\&}\NormalTok{ pairs[}\StringTok{"lemma"}\NormalTok{].isin(cmu.keys())}
+\NormalTok{pairs }\OperatorTok{=}\NormalTok{ pairs[in\_cmu].copy()}
+
+\NormalTok{pairs[}\StringTok{"suffix"}\NormalTok{] }\OperatorTok{=}\NormalTok{ [plural\_suffix(w, l)}
+                   \ControlFlowTok{for}\NormalTok{ w, l }\KeywordTok{in} \BuiltInTok{zip}\NormalTok{(pairs[}\StringTok{"word"}\NormalTok{], pairs[}\StringTok{"lemma"}\NormalTok{])]}
+\NormalTok{pairs[}\StringTok{"last\_sound"}\NormalTok{] }\OperatorTok{=}\NormalTok{ [last\_sound(l) }\ControlFlowTok{for}\NormalTok{ l }\KeywordTok{in}\NormalTok{ pairs[}\StringTok{"lemma"}\NormalTok{]]}
+\BuiltInTok{print}\NormalTok{(pairs.head(}\DecValTok{8}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+         word      lemma  count suffix last_sound
+0  adventures  adventure      6      z     voiced
+1        airs        air      1      z     voiced
+2     animals     animal      4      z     voiced
+3     answers     answer      1      z     voiced
+4      apples      apple      2      z     voiced
+5      arches       arch      4     iz   sibilant
+6   arguments   argument      1      s  voiceless
+7        arms        arm      6      z     voiced
+\end{verbatim}
+
+\subsection{Step 4: Count}\label{step-4-count}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{regular }\OperatorTok{=}\NormalTok{ pairs[pairs[}\StringTok{"suffix"}\NormalTok{] }\OperatorTok{!=} \StringTok{"irregular"}\NormalTok{]}
+\NormalTok{counts }\OperatorTok{=}\NormalTok{ pd.crosstab(regular[}\StringTok{"last\_sound"}\NormalTok{], regular[}\StringTok{"suffix"}\NormalTok{])}
+\BuiltInTok{print}\NormalTok{(counts)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+suffix      iz   s    z
+last_sound             
+sibilant    21   0    0
+voiced       0   0  153
+voiceless    0  48    0
+\end{verbatim}
+
+\subsection{Step 5: Python Writes the
+Table}\label{step-5-python-writes-the-table}
+
+Now, instead of copying those numbers into a \texttt{tabular} by hand, I
+have Python \textbf{print} the LaTeX.
+\texttt{\#\textbar{}\ output:\ asis} tells Quarto to paste what's
+printed straight into the PDF, so LaTeX reads it as code.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"}\DecValTok{\textbackslash{}b}\VerbatimStringTok{egin\{center\}"}\NormalTok{)}
+\BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"}\DecValTok{\textbackslash{}b}\VerbatimStringTok{egin\{tabular\}\{lrrr\}"}\NormalTok{)}
+\BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"}\ErrorTok{\textbackslash{}}\VerbatimStringTok{hline"}\NormalTok{)}
+\BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"Singular ends in \& }\PreprocessorTok{[s]}\VerbatimStringTok{ \& }\PreprocessorTok{[z]}\VerbatimStringTok{ \& }\PreprocessorTok{[ɪz]}\VerbatimStringTok{ }\CharTok{\textbackslash{}\textbackslash{}}\VerbatimStringTok{"}\NormalTok{)}
+\BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"}\ErrorTok{\textbackslash{}}\VerbatimStringTok{hline"}\NormalTok{)}
+\ControlFlowTok{for}\NormalTok{ sound }\KeywordTok{in}\NormalTok{ [}\StringTok{"voiceless"}\NormalTok{, }\StringTok{"voiced"}\NormalTok{, }\StringTok{"sibilant"}\NormalTok{]:}
+\NormalTok{    row }\OperatorTok{=}\NormalTok{ [sound]}
+    \ControlFlowTok{for}\NormalTok{ suffix }\KeywordTok{in}\NormalTok{ [}\StringTok{"s"}\NormalTok{, }\StringTok{"z"}\NormalTok{, }\StringTok{"iz"}\NormalTok{]:}
+\NormalTok{        row.append(}\BuiltInTok{str}\NormalTok{(counts.loc[sound, suffix]))}
+    \BuiltInTok{print}\NormalTok{(}\StringTok{" \& "}\NormalTok{.join(row) }\OperatorTok{+} \VerbatimStringTok{r" }\CharTok{\textbackslash{}\textbackslash{}}\VerbatimStringTok{"}\NormalTok{)}
+\BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"}\ErrorTok{\textbackslash{}}\VerbatimStringTok{hline"}\NormalTok{)}
+\BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"}\ErrorTok{\textbackslash{}}\VerbatimStringTok{end\{tabular\}"}\NormalTok{)}
+\BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"}\ErrorTok{\textbackslash{}}\VerbatimStringTok{captionof\{table\}\{The plural suffix in }\CharTok{\textbackslash{}t}\VerbatimStringTok{extit\{Alice\}, by the last sound\}"}\NormalTok{)}
+\BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"}\ErrorTok{\textbackslash{}}\VerbatimStringTok{label\{tab:plurals\}"}\NormalTok{)}
+\BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"}\ErrorTok{\textbackslash{}}\VerbatimStringTok{end\{center\}"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+Singular ends in & [s] & [z] & [ɪz] \\
+\hline
+voiceless & 48 & 0 & 0 \\
+voiced & 0 & 153 & 0 \\
+sibilant & 0 & 0 & 21 \\
+\hline
+\end{tabular}
+\captionof{table}{The plural suffix in \textit{Alice}, by the last sound}
+\label{tab:plurals}
+\end{center}
+
+\subsection{Step 6: Python Writes the
+Examples}\label{step-6-python-writes-the-examples}
+
+For examples, I want \textbf{IPA}, not ARPAbet. So I make a dictionary
+from each ARPAbet symbol to an IPA symbol:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{arpabet\_to\_ipa }\OperatorTok{=}\NormalTok{ \{}
+    \StringTok{"AA"}\NormalTok{: }\StringTok{"ɑ"}\NormalTok{, }\StringTok{"AE"}\NormalTok{: }\StringTok{"æ"}\NormalTok{, }\StringTok{"AH"}\NormalTok{: }\StringTok{"ʌ"}\NormalTok{, }\StringTok{"AH0"}\NormalTok{: }\StringTok{"ə"}\NormalTok{, }\StringTok{"AO"}\NormalTok{: }\StringTok{"ɔ"}\NormalTok{, }\StringTok{"AW"}\NormalTok{: }\StringTok{"aʊ"}\NormalTok{,}
+    \StringTok{"AY"}\NormalTok{: }\StringTok{"aɪ"}\NormalTok{, }\StringTok{"B"}\NormalTok{: }\StringTok{"b"}\NormalTok{, }\StringTok{"CH"}\NormalTok{: }\StringTok{"tʃ"}\NormalTok{, }\StringTok{"D"}\NormalTok{: }\StringTok{"d"}\NormalTok{, }\StringTok{"DH"}\NormalTok{: }\StringTok{"ð"}\NormalTok{, }\StringTok{"EH"}\NormalTok{: }\StringTok{"ɛ"}\NormalTok{,}
+    \StringTok{"ER"}\NormalTok{: }\StringTok{"ɝ"}\NormalTok{, }\StringTok{"ER0"}\NormalTok{: }\StringTok{"ɚ"}\NormalTok{, }\StringTok{"EY"}\NormalTok{: }\StringTok{"eɪ"}\NormalTok{, }\StringTok{"F"}\NormalTok{: }\StringTok{"f"}\NormalTok{, }\StringTok{"G"}\NormalTok{: }\StringTok{"ɡ"}\NormalTok{, }\StringTok{"HH"}\NormalTok{: }\StringTok{"h"}\NormalTok{,}
+    \StringTok{"IH"}\NormalTok{: }\StringTok{"ɪ"}\NormalTok{, }\StringTok{"IY"}\NormalTok{: }\StringTok{"i"}\NormalTok{, }\StringTok{"JH"}\NormalTok{: }\StringTok{"dʒ"}\NormalTok{, }\StringTok{"K"}\NormalTok{: }\StringTok{"k"}\NormalTok{, }\StringTok{"L"}\NormalTok{: }\StringTok{"l"}\NormalTok{, }\StringTok{"M"}\NormalTok{: }\StringTok{"m"}\NormalTok{,}
+    \StringTok{"N"}\NormalTok{: }\StringTok{"n"}\NormalTok{, }\StringTok{"NG"}\NormalTok{: }\StringTok{"ŋ"}\NormalTok{, }\StringTok{"OW"}\NormalTok{: }\StringTok{"oʊ"}\NormalTok{, }\StringTok{"OY"}\NormalTok{: }\StringTok{"ɔɪ"}\NormalTok{, }\StringTok{"P"}\NormalTok{: }\StringTok{"p"}\NormalTok{, }\StringTok{"R"}\NormalTok{: }\StringTok{"ɹ"}\NormalTok{,}
+    \StringTok{"S"}\NormalTok{: }\StringTok{"s"}\NormalTok{, }\StringTok{"SH"}\NormalTok{: }\StringTok{"ʃ"}\NormalTok{, }\StringTok{"T"}\NormalTok{: }\StringTok{"t"}\NormalTok{, }\StringTok{"TH"}\NormalTok{: }\StringTok{"θ"}\NormalTok{, }\StringTok{"UH"}\NormalTok{: }\StringTok{"ʊ"}\NormalTok{, }\StringTok{"UW"}\NormalTok{: }\StringTok{"u"}\NormalTok{,}
+    \StringTok{"V"}\NormalTok{: }\StringTok{"v"}\NormalTok{, }\StringTok{"W"}\NormalTok{: }\StringTok{"w"}\NormalTok{, }\StringTok{"Y"}\NormalTok{: }\StringTok{"j"}\NormalTok{, }\StringTok{"Z"}\NormalTok{: }\StringTok{"z"}\NormalTok{, }\StringTok{"ZH"}\NormalTok{: }\StringTok{"ʒ"}\NormalTok{\}}
+
+\KeywordTok{def}\NormalTok{ to\_ipa(word):}
+    \CommentTok{"""The first CMU pronunciation of a word, in IPA."""}
+\NormalTok{    ipa }\OperatorTok{=} \StringTok{""}
+    \ControlFlowTok{for}\NormalTok{ sound }\KeywordTok{in}\NormalTok{ cmu[word][}\DecValTok{0}\NormalTok{]:}
+        \ControlFlowTok{if}\NormalTok{ sound }\KeywordTok{in}\NormalTok{ arpabet\_to\_ipa:          }\CommentTok{\# AH0 and ER0 have their own}
+\NormalTok{            ipa }\OperatorTok{=}\NormalTok{ ipa }\OperatorTok{+}\NormalTok{ arpabet\_to\_ipa[sound]}
+        \ControlFlowTok{else}\NormalTok{:                                }\CommentTok{\# the rest: drop the stress}
+\NormalTok{            ipa }\OperatorTok{=}\NormalTok{ ipa }\OperatorTok{+}\NormalTok{ arpabet\_to\_ipa[re.sub(}\VerbatimStringTok{r"}\DecValTok{\textbackslash{}d}\VerbatimStringTok{"}\NormalTok{, }\StringTok{""}\NormalTok{, sound)]}
+    \ControlFlowTok{return}\NormalTok{ ipa}
+
+\BuiltInTok{print}\NormalTok{(to\_ipa(}\StringTok{"cups"}\NormalTok{), to\_ipa(}\StringTok{"roses"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+kʌps ɹoʊzɪz
+\end{verbatim}
+
+The examples are the \textbf{most frequent} plural with each suffix in
+the book:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"}\DecValTok{\textbackslash{}b}\VerbatimStringTok{egin\{exe\}"}\NormalTok{)}
+\BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"}\ErrorTok{\textbackslash{}}\VerbatimStringTok{ex }\ErrorTok{\textbackslash{}}\VerbatimStringTok{label\{ex:plurals\}"}\NormalTok{)}
+\BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"}\DecValTok{\textbackslash{}b}\VerbatimStringTok{egin\{xlist\}"}\NormalTok{)}
+\ControlFlowTok{for}\NormalTok{ suffix }\KeywordTok{in}\NormalTok{ [}\StringTok{"s"}\NormalTok{, }\StringTok{"z"}\NormalTok{, }\StringTok{"iz"}\NormalTok{]:}
+\NormalTok{    these }\OperatorTok{=}\NormalTok{ regular[regular[}\StringTok{"suffix"}\NormalTok{] }\OperatorTok{==}\NormalTok{ suffix]}
+\NormalTok{    top }\OperatorTok{=}\NormalTok{ these.sort\_values(}\StringTok{"count"}\NormalTok{, ascending}\OperatorTok{=}\VariableTok{False}\NormalTok{).iloc[}\DecValTok{0}\NormalTok{]}
+    \BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"}\ErrorTok{\textbackslash{}}\VerbatimStringTok{ex }\CharTok{\textbackslash{}t}\VerbatimStringTok{extit\{"} \OperatorTok{+}\NormalTok{ top[}\StringTok{"word"}\NormalTok{] }\OperatorTok{+} \StringTok{"\} ["} \OperatorTok{+}\NormalTok{ to\_ipa(top[}\StringTok{"word"}\NormalTok{]) }\OperatorTok{+} \StringTok{"]"}\NormalTok{)}
+\BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"}\ErrorTok{\textbackslash{}}\VerbatimStringTok{end\{xlist\}"}\NormalTok{)}
+\BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"}\ErrorTok{\textbackslash{}}\VerbatimStringTok{end\{exe\}"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{exe}
+\ex \label{ex:plurals}
+\begin{xlist}
+\ex \textit{cats} [kæts]
+\ex \textit{things} [θɪŋz]
+\ex \textit{inches} [ɪntʃəz]
+\end{xlist}
+\end{exe}
+
+\subsection{What It Shows}\label{what-it-shows}
+
+Table \ref{tab:plurals} is about as clean as linguistic data gets. Every
+singular that ends in a voiceless sound takes {[}s{]}, every one that
+ends in a voiced sound takes {[}z{]}, and every one that ends in a
+sibilant takes {[}ɪz{]}, as in (\ref{ex:plurals}). The three suffixes
+are in \textbf{complementary distribution}. Two rules do the work:
+insert a vowel between two sibilants (\ref{ex:epenthesis}), then make
+the suffix agree in voicing with the sound before it (\ref{ex:agree}).
+
+\begin{exe}
+  \ex \phonb{∅}{ɪ}{[+sibilant]}{z} \label{ex:epenthesis}
+  \ex \phonl{\phonfeat{$-$sonorant}}{[$\alpha$voice]}{\phonfeat{$-$sonorant \\ $\alpha$voice}} \label{ex:agree}
+\end{exe}
+
+But not every plural is regular:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{irregular }\OperatorTok{=}\NormalTok{ pairs[pairs[}\StringTok{"suffix"}\NormalTok{] }\OperatorTok{==} \StringTok{"irregular"}\NormalTok{]}
+\NormalTok{words }\OperatorTok{=}\NormalTok{ [}\VerbatimStringTok{r"}\CharTok{\textbackslash{}t}\VerbatimStringTok{extit\{"} \OperatorTok{+}\NormalTok{ w }\OperatorTok{+} \StringTok{"\}"} \ControlFlowTok{for}\NormalTok{ w }\KeywordTok{in}\NormalTok{ irregular[}\StringTok{"word"}\NormalTok{]]}
+\BuiltInTok{print}\NormalTok{(}\StringTok{"The irregular ones are "} \OperatorTok{+} \StringTok{", "}\NormalTok{.join(words) }\OperatorTok{+} \StringTok{"."}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+The irregular ones are \textit{axes}, \textit{children}, \textit{feet},
+\textit{leaves}, \textit{lives}, \textit{men}, \textit{mice},
+\textit{mouths}, \textit{pence}, \textit{shelves}, \textit{teeth}.
+
+Most of these are real irregulars: some change the vowel (\emph{feet},
+\emph{mice}, \emph{men}), and some \textbf{voice} a final {[}f{]} or
+{[}θ{]} (\emph{leaves}, \emph{mouths}), an old pattern that English is
+slowly losing. But one is spaCy's mistake. In \emph{Alice}, \emph{axes}
+are the kind you chop with (\emph{Talking of axes, chop off her head!}),
+but spaCy thinks the singular is \emph{axis}. \textbf{Always check your
+data!}
+
+\section{Sentences at the Tea Party}\label{sentences-at-the-tea-party}
+
+\subsection{Step 1: Count the
+Dependencies}\label{step-1-count-the-dependencies}
+
+Chapter 7, ``A Mad Tea-Party'', is mostly conversation. What kinds of
+dependencies does spaCy find in it? \texttt{load\_text()} gives me the
+book; I split it into chapters the same way
+\texttt{book\_to\_spacy\_df()} does:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{text }\OperatorTok{=}\NormalTok{ load\_text(}\StringTok{"alice.txt"}\NormalTok{)}
+\NormalTok{chapters }\OperatorTok{=}\NormalTok{ re.split(}\VerbatimStringTok{r"}\FunctionTok{(?m)}\DecValTok{\^{}}\VerbatimStringTok{CHAPTER}\DecValTok{\textbackslash{}b.}\OperatorTok{*}\DecValTok{$}\VerbatimStringTok{"}\NormalTok{, text)[}\DecValTok{1}\NormalTok{:]}
+\NormalTok{tea\_party }\OperatorTok{=}\NormalTok{ nlp(chapters[}\DecValTok{6}\NormalTok{])   }\CommentTok{\# Chapter 7 is number 6: Python counts from 0}
+
+\NormalTok{labels }\OperatorTok{=}\NormalTok{ [token.dep\_ }\ControlFlowTok{for}\NormalTok{ token }\KeywordTok{in}\NormalTok{ tea\_party }\ControlFlowTok{if}\NormalTok{ token.is\_alpha]}
+\NormalTok{label\_counts }\OperatorTok{=}\NormalTok{ pd.Series(labels).value\_counts()}
+\BuiltInTok{print}\NormalTok{(label\_counts.head(}\DecValTok{8}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+nsubj     370
+det       245
+advmod    195
+prep      184
+pobj      157
+ccomp     147
+ROOT      134
+dobj      125
+Name: count, dtype: int64
+\end{verbatim}
+
+spaCy's \texttt{spacy.explain()} says what each label means, so I can
+put that in the table too:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"}\DecValTok{\textbackslash{}b}\VerbatimStringTok{egin\{center\}"}\NormalTok{)}
+\BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"}\DecValTok{\textbackslash{}b}\VerbatimStringTok{egin\{tabular\}\{llr\}"}\NormalTok{)}
+\BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"}\ErrorTok{\textbackslash{}}\VerbatimStringTok{hline"}\NormalTok{)}
+\BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"Label \& Meaning \& Count }\CharTok{\textbackslash{}\textbackslash{}}\VerbatimStringTok{"}\NormalTok{)}
+\BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"}\ErrorTok{\textbackslash{}}\VerbatimStringTok{hline"}\NormalTok{)}
+\ControlFlowTok{for}\NormalTok{ label }\KeywordTok{in}\NormalTok{ label\_counts.index[:}\DecValTok{8}\NormalTok{]:}
+\NormalTok{    meaning }\OperatorTok{=}\NormalTok{ spacy.explain(label)}
+\NormalTok{    count }\OperatorTok{=} \BuiltInTok{str}\NormalTok{(label\_counts[label])}
+    \BuiltInTok{print}\NormalTok{(label }\OperatorTok{+} \StringTok{" \& "} \OperatorTok{+}\NormalTok{ meaning }\OperatorTok{+} \StringTok{" \& "} \OperatorTok{+}\NormalTok{ count }\OperatorTok{+} \VerbatimStringTok{r" }\CharTok{\textbackslash{}\textbackslash{}}\VerbatimStringTok{"}\NormalTok{)}
+\BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"}\ErrorTok{\textbackslash{}}\VerbatimStringTok{hline"}\NormalTok{)}
+\BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"}\ErrorTok{\textbackslash{}}\VerbatimStringTok{end\{tabular\}"}\NormalTok{)}
+\BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"}\ErrorTok{\textbackslash{}}\VerbatimStringTok{captionof\{table\}\{The eight most frequent dependencies in Chapter 7\}"}\NormalTok{)}
+\BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"}\ErrorTok{\textbackslash{}}\VerbatimStringTok{label\{tab:deps\}"}\NormalTok{)}
+\BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"}\ErrorTok{\textbackslash{}}\VerbatimStringTok{end\{center\}"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}
+\begin{tabular}{llr}
+\hline
+Label & Meaning & Count \\
+\hline
+nsubj & nominal subject & 370 \\
+det & determiner & 245 \\
+advmod & adverbial modifier & 195 \\
+prep & prepositional modifier & 184 \\
+pobj & object of preposition & 157 \\
+ccomp & clausal complement & 147 \\
+ROOT & root & 134 \\
+dobj & direct object & 125 \\
+\hline
+\end{tabular}
+\captionof{table}{The eight most frequent dependencies in Chapter 7}
+\label{tab:deps}
+\end{center}
+
+There are so many subjects (\texttt{nsubj}) in Table \ref{tab:deps}
+because every line of dialogue comes with \emph{said the Hatter} or
+\emph{said Alice}.
+
+\subsection{Step 2: Find Some Short
+Sentences}\label{step-2-find-some-short-sentences}
+
+To draw trees, I want short sentences about the Hatter. Python finds the
+candidates; then \textbf{I} choose:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{for}\NormalTok{ sentence }\KeywordTok{in}\NormalTok{ tea\_party.sents:}
+\NormalTok{    words }\OperatorTok{=}\NormalTok{ [token }\ControlFlowTok{for}\NormalTok{ token }\KeywordTok{in}\NormalTok{ sentence }\ControlFlowTok{if}\NormalTok{ token.is\_alpha]}
+    \ControlFlowTok{if} \DecValTok{4} \OperatorTok{\textless{}=} \BuiltInTok{len}\NormalTok{(words) }\OperatorTok{\textless{}=} \DecValTok{7} \KeywordTok{and} \StringTok{"Alice"} \KeywordTok{in}\NormalTok{ sentence.text:}
+        \BuiltInTok{print}\NormalTok{(sentence.text.strip())}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+“Exactly so,” said Alice.
+the Hatter said, turning to Alice
+again.
+A bright idea came into Alice’s head.
+Alice ventured
+to ask.
+“Yes, please do!” pleaded Alice.
+“Nobody asked _your_ opinion,” said Alice.
+\end{verbatim}
+
+\subsection{Step 3: Python Writes the
+Trees}\label{step-3-python-writes-the-trees}
+
+This is the function from class. A tree is made of smaller trees, so
+\texttt{forest\_node()} builds one word's node, and then \textbf{calls
+itself} for each word that depends on it.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{def}\NormalTok{ latex\_escape(text):}
+    \CommentTok{"""Make a string safe to paste into LaTeX."""}
+\NormalTok{    replacements }\OperatorTok{=}\NormalTok{ \{}\StringTok{"}\CharTok{\textbackslash{}\textbackslash{}}\StringTok{"}\NormalTok{: }\VerbatimStringTok{r"}\CharTok{\textbackslash{}t}\VerbatimStringTok{extbackslash\{\}"}\NormalTok{, }\StringTok{"\&"}\NormalTok{: }\VerbatimStringTok{r"}\CharTok{\textbackslash{}\&}\VerbatimStringTok{"}\NormalTok{, }\StringTok{"\%"}\NormalTok{: }\VerbatimStringTok{r"}\CharTok{\textbackslash{}\%}\VerbatimStringTok{"}\NormalTok{,}
+                    \StringTok{"$"}\NormalTok{: }\VerbatimStringTok{r"}\CharTok{\textbackslash{}$}\VerbatimStringTok{"}\NormalTok{, }\StringTok{"\#"}\NormalTok{: }\VerbatimStringTok{r"}\CharTok{\textbackslash{}\#}\VerbatimStringTok{"}\NormalTok{, }\StringTok{"\_"}\NormalTok{: }\VerbatimStringTok{r"}\CharTok{\textbackslash{}\_}\VerbatimStringTok{"}\NormalTok{, }\StringTok{"\{"}\NormalTok{: }\VerbatimStringTok{r"}\CharTok{\textbackslash{}\{}\VerbatimStringTok{"}\NormalTok{,}
+                    \StringTok{"\}"}\NormalTok{: }\VerbatimStringTok{r"}\CharTok{\textbackslash{}\}}\VerbatimStringTok{"}\NormalTok{, }\StringTok{"\textasciitilde{}"}\NormalTok{: }\VerbatimStringTok{r"}\CharTok{\textbackslash{}t}\VerbatimStringTok{extasciitilde\{\}"}\NormalTok{, }\StringTok{"\^{}"}\NormalTok{: }\VerbatimStringTok{r"}\CharTok{\textbackslash{}\^{}}\VerbatimStringTok{\{\}"}\NormalTok{\}}
+    \ControlFlowTok{return} \StringTok{""}\NormalTok{.join(replacements.get(char, char) }\ControlFlowTok{for}\NormalTok{ char }\KeywordTok{in}\NormalTok{ text)}
+
+
+\KeywordTok{def}\NormalTok{ forest\_node(token):}
+    \CommentTok{"""Write one word, and everything that depends on it, as forest code."""}
+\NormalTok{    word }\OperatorTok{=}\NormalTok{ latex\_escape(token.text)}
+\NormalTok{    pos }\OperatorTok{=}\NormalTok{ token.pos\_.lower()}
+    \CommentTok{\# the word, with its POS below it:}
+\NormalTok{    node }\OperatorTok{=} \StringTok{"[\{"} \OperatorTok{+}\NormalTok{ word }\OperatorTok{+} \VerbatimStringTok{r"}\CharTok{\textbackslash{}\textbackslash{}\textbackslash{}t}\VerbatimStringTok{extsc\{"} \OperatorTok{+}\NormalTok{ pos }\OperatorTok{+} \StringTok{"}\SpecialCharTok{\}\}}\StringTok{"}
+    \ControlFlowTok{if}\NormalTok{ token.dep\_ }\OperatorTok{!=} \StringTok{"ROOT"}\NormalTok{:}
+\NormalTok{        node }\OperatorTok{=}\NormalTok{ node }\OperatorTok{+} \StringTok{", dep="} \OperatorTok{+}\NormalTok{ token.dep\_      }\CommentTok{\# the label above the word}
+    \ControlFlowTok{for}\NormalTok{ child }\KeywordTok{in}\NormalTok{ token.children:}
+        \ControlFlowTok{if}\NormalTok{ child.dep\_ }\OperatorTok{!=} \StringTok{"punct"}\NormalTok{:                }\CommentTok{\# leave out punctuation}
+\NormalTok{            node }\OperatorTok{=}\NormalTok{ node }\OperatorTok{+} \StringTok{" "} \OperatorTok{+}\NormalTok{ forest\_node(child)   }\CommentTok{\# it calls itself!}
+    \ControlFlowTok{return}\NormalTok{ node }\OperatorTok{+} \StringTok{"]"}
+
+
+\KeywordTok{def}\NormalTok{ draw\_tree(sentence):}
+    \CommentTok{"""Parse a sentence with spaCy, and return a whole forest tree."""}
+\NormalTok{    doc }\OperatorTok{=}\NormalTok{ nlp(sentence)}
+\NormalTok{    root }\OperatorTok{=}\NormalTok{ [token }\ControlFlowTok{for}\NormalTok{ token }\KeywordTok{in}\NormalTok{ doc }\ControlFlowTok{if}\NormalTok{ token.dep\_ }\OperatorTok{==} \StringTok{"ROOT"}\NormalTok{][}\DecValTok{0}\NormalTok{]}
+    \ControlFlowTok{return}\NormalTok{ (}\VerbatimStringTok{r"}\DecValTok{\textbackslash{}b}\VerbatimStringTok{egin\{forest\} dep tree"} \OperatorTok{+} \StringTok{"}\CharTok{\textbackslash{}n}\StringTok{"}
+            \OperatorTok{+}\NormalTok{ forest\_node(root) }\OperatorTok{+} \StringTok{"}\CharTok{\textbackslash{}n}\StringTok{"}
+            \OperatorTok{+} \VerbatimStringTok{r"}\ErrorTok{\textbackslash{}}\VerbatimStringTok{end\{forest\}"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Each tree goes in a numbered example, so I can refer to it:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{chosen }\OperatorTok{=}\NormalTok{ [}\StringTok{"the Hatter said, turning to Alice again."}\NormalTok{,}
+          \StringTok{"A bright idea came into Alice’s head."}\NormalTok{]}
+
+\BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"}\DecValTok{\textbackslash{}b}\VerbatimStringTok{egin\{exe\}"}\NormalTok{)}
+\ControlFlowTok{for}\NormalTok{ sentence }\KeywordTok{in}\NormalTok{ chosen:}
+    \BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"}\ErrorTok{\textbackslash{}}\VerbatimStringTok{ex "} \OperatorTok{+}\NormalTok{ draw\_tree(sentence))}
+\BuiltInTok{print}\NormalTok{(}\VerbatimStringTok{r"}\ErrorTok{\textbackslash{}}\VerbatimStringTok{end\{exe\}"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{exe}
+\ex \begin{forest} dep tree
+[{said\\\textsc{verb}} [{Hatter\\\textsc{propn}}, dep=nsubj [{the\\\textsc{det}}, dep=det]] [{turning\\\textsc{verb}}, dep=advcl [{to\\\textsc{adp}}, dep=prep [{Alice\\\textsc{propn}}, dep=pobj]] [{again\\\textsc{adv}}, dep=advmod]]]
+\end{forest}
+\ex \begin{forest} dep tree
+[{came\\\textsc{verb}} [{idea\\\textsc{noun}}, dep=nsubj [{A\\\textsc{det}}, dep=det] [{bright\\\textsc{adj}}, dep=amod]] [{into\\\textsc{adp}}, dep=prep [{head\\\textsc{noun}}, dep=pobj [{Alice\\\textsc{propn}}, dep=poss [{’s\\\textsc{part}}, dep=case]]]]]
+\end{forest}
+\end{exe}
+
+In the second tree, \emph{said} is the root, and the whole quotation,
+\emph{your hair wants cutting}, is its clausal complement
+(\texttt{ccomp}). That's why there are so many \texttt{ccomp}s in Table
+\ref{tab:deps}: in a dialogue, every quotation is one.
+
+
+
+
+\end{document}

@@ -1,0 +1,357 @@
+line,speaker,line_number,line_length,is_question,mentions_dragon
+" ""- summoned to court to answer for the crimes of your bannerman Gregor Clegane, the Mountain."" Uh, ""arrive within the fortnight or be branded an enemy of the Crown."" Poor Ned Stark. Brave man, terrible judgment.",JAIME,1,212,False,False
+Attacking him was stupid.,TYWIN,2,25,False,False
+Lannisters don't act like fools.,TYWIN,3,32,False,False
+"Are you gonna say something clever? Go on, say something clever.",TYWIN,4,64,False,False
+Catelyn Stark took my brother.,JAIME,5,30,False,False
+Why is he still alive?,TYWIN,6,22,True,False
+ Tyrion?,JAIME,7,8,True,False
+Ned Stark.,TYWIN,8,10,False,False
+"One of our men interfered, speared him through the leg before I could finish him.",JAIME,9,81,False,False
+Why is he still alive?,TYWIN,10,22,True,False
+It wouldn't have been clean.,JAIME,11,28,False,False
+ Clean. You spend too much time worrying about what other people think of you.,TYWIN,12,78,False,False
+I could care less what anyone thinks of me.,JAIME,13,43,False,False
+That's what you want people to think of you.,TYWIN,14,44,False,False
+ It's the truth.,JAIME,15,16,False,False
+"When you hear them whispering ""Kingslayer"" behind your back, doesn't it bother you?",TYWIN,16,83,True,False
+Of course it bothers me.,JAIME,17,24,False,False
+The lion doesn't concern himself with the opinions of the sheep.,TYWIN,18,64,False,False
+I suppose I should be grateful that your vanity got in the way of your recklessness.,TYWIN,19,84,False,False
+"I'm giving you half of our forces - 30,000 men. You will bring them to Catelyn Stark's girlhood home and remind her that Lannisters pay their debts.",TYWIN,20,148,False,False
+ I didn't realize you placed such a high value on my brother's life.,JAIME,21,68,False,False
+"He's a Lannister. He might be the lowest of the Lannisters, but he's one of us. And every day that he remains a prisoner, the less our name commands respect.",TYWIN,22,157,False,False
+So the lion does concern himself with the opinions of -,JAIME,23,55,False,False
+" No, it's not an opinion, it's a fact!",TYWIN,24,38,False,False
+"If another House can seize one of our own and hold him captive with impunity, we are no longer a House to be feared.",TYWIN,25,116,False,False
+"Your mother's dead. Before long, I'll be dead. And you, and your brother, and your sister and all of her children. All of us dead, all of us rotting in the ground. It's the family name that lives on. It's all that lives on. Not your personal glory, not your honor, but family. Do you understand?",TYWIN,26,295,True,False
+Hmmm...,TYWIN,27,7,False,False
+" You're blessed with abilities that few men possess. You are blessed to belong to the most powerful family in the kingdoms. And you are still blessed with youth. And what have you done with these blessings, huh? You've served as a glorified bodyguard for two kings - one a madman, the other a drunk.",TYWIN,28,299,False,False
+"The future of our family will be determined in these next few months. We could establish a dynasty that will last a thousand years....or we could collapse into nothing, as the Targaryens did.",TYWIN,29,191,False,False
+I need you to become the man you were always meant to be. Not next year. Not tomorrow. Now.,TYWIN,30,91,False,False
+You're in pain.,CERSEI,31,15,False,False
+"I've had worse, my lady.",NED,32,24,False,False
+Perhaps it's time to go home. The South doesn't seem to agree with you.,CERSEI,33,71,False,False
+I know the truth Jon Arryn died for.,NED,34,36,False,False
+"Do you, Lord Stark? Is that why you called me here, to pose me riddles?",CERSEI,35,71,True,False
+Has he done this before?,NED,36,24,True,False
+Jaime would have killed him. My brother is worth a thousand of your friend.,CERSEI,37,75,False,False
+ Your brother....or your lover?,NED,38,31,True,False
+ The Targaryens wed brothers and sisters for 300 years to keep bloodlines pure. Jaime and I are more than brother and sister. We shared a womb. We came into this world together. We belong together.,CERSEI,39,197,False,False
+ My son saw you with him.,NED,40,25,False,False
+Do you love your children?,CERSEI,41,26,True,False
+With all my heart.,NED,42,18,False,False
+No more than I love mine.,CERSEI,43,25,False,False
+And they're all Jaime's.,NED,44,24,False,False
+"Thank the Gods. In the rare event that Robert leaves his whores for long enough to stumble drunk into my bed, I finish him off in other ways. In the morning, he doesn't remember.",CERSEI,45,178,False,False
+You've always hated him....,NED,46,27,False,False
+"Hated him? I worshiped him! Every girl in the Seven Kingdoms dreamed of him, but he was mine by oath. And when I finally saw him on our wedding day in the Sept of Baelor, lean and fierce and black-bearded, it was the happiest moment of my life. Then that night he crawled on top of me, stinking of wine and did what he did, what little he could do, and whispered in my ear, ""Lyanna"". Your sister was a corpse and I was a living girl and he loved her more than me.",CERSEI,47,463,False,False
+"When the King returns from his hunt, I'll tell him the truth. You must be gone by then - you and your children. I will not have their blood on my hands. Go as far away as you can, with as many men as you can. Because wherever you go, Robert's wrath will follow you.",NED,48,265,False,False
+"And what of my wrath, Lord Stark? You should have taken the realm for yourself. Jaime told me about the day King's Landing fell: he was sitting in the Iron Throne and you made him give it up. All you needed to do was climb the steps yourself. Such a sad mistake.",CERSEI,49,262,False,False
+"I've made many mistakes in my life, but that wasn't one of them.",NED,50,64,False,False
+"Oh, but it was. When you play the game of thrones, you win or you die. There is no middle ground.",CERSEI,51,97,False,False
+" Oh, yes....oh....oh, yes....yes yes.....",ROS,52,41,False,False
+" No, no, no, no!",LITTLEFINGER,53,16,False,False
+Is that what they teach you up in the North? [to ARMECA] And you—wherever you're from.,LITTLEFINGER,54,86,False,False
+Do you have any idea how ridiculous you sound? Either of you understand a thing that I'm saying?,LITTLEFINGER,55,96,True,False
+" Yes, my lord.....",ROS,56,18,False,False
+"Let's start over, shall we? [to ROS] You be the man [to ARMECA] and you be the woman.",LITTLEFINGER,57,85,False,False
+"Well, go ahead!",LITTLEFINGER,58,15,False,False
+Slowly....,LITTLEFINGER,59,10,False,False
+You're not fooling them; they just paid you. They know what you are.,LITTLEFINGER,60,68,False,False
+"They know it's all just an act. Your job is to make them forget what they know, and that takes time.",LITTLEFINGER,61,100,False,False
+You need to ease into it. Go ahead. ease into it.,LITTLEFINGER,62,49,False,False
+ He's winning you over in spite of yourself. You're starting to like this. He wants to believe you.,LITTLEFINGER,63,99,False,False
+"He's enjoyed his cock since he was old enough to play with it. Why shouldn't you? He knows he's better than other men. He's always known it deep down inside. Now he has proof. He's so good, he's reaching something deep inside of you that no one even knew was there. Overcoming your very nature.",LITTLEFINGER,64,294,False,False
+"Why don't you join us, My Lord?",ROS,65,31,True,False
+I'm saving myself for another.,LITTLEFINGER,66,30,False,False
+What she doesn't know won't hurt her.,ROS,67,37,False,False
+A stupid saying. What we don't know is usually what gets us killed.,LITTLEFINGER,68,67,False,False
+She must be very beautiful.,ROS,69,27,False,False
+"No, not really. Impeccable bloodlines though.",LITTLEFINGER,70,45,False,False
+I do believe my lord's in love.,ROS,71,31,False,False
+For many years. Most of my life really. Play with her ass.,LITTLEFINGER,72,58,False,False
+"And she loved me too. I was her little confidant, her plaything. She could tell me anything, anything at all. She told me about all the horses that she liked, the castle she wanted to live in, and the man that she wanted to marry - a Northerner with a jaw like an anvil.",LITTLEFINGER,73,270,False,False
+"So I challenged him to a duel. I mean, why not? I'd read all the stories. The little hero always beats the big villain in all the stories. In the end, she wouldn't even let him kill me. ""He's just a boy"", she said. ""Please don't hurt him"". So he gave me a nice little scar to remember him by, and off they went.",LITTLEFINGER,74,311,False,False
+Is she still married to him?,ROS,75,28,True,False
+"Oh no. He got himself killed before the wedding. And she ended up with his brother, an even more impressive specimen. She loves him, I'm afraid. And why wouldn't she? I mean, who could compare to him? He's just so...",LITTLEFINGER,76,216,False,False
+"Do you know what I learned, losing that duel? I learned that I'll never win. Not that way. That's their game, their rules. I'm not going to fight them; I'm going to fuck them. That's what I know, that's what I am. And only by admitting what we are can we get what we want.",LITTLEFINGER,77,272,False,False
+And what do you want?,ROS,78,21,True,False
+"Oh, everything, my dear. Everything there is.",LITTLEFINGER,79,45,False,False
+Now wash yourselves. Both of you are working tonight.,LITTLEFINGER,80,53,False,False
+Hmm....,LITTLEFINGER,81,7,False,False
+You're a very lucky girl. Do you know that?,THEON,82,43,True,False
+"Where I come from, we don't show mercy to criminals. Where I come from, if someone like you attacked a little lord, at low tide we'd lay you on your back on the beach, your hands and feet chained to four stakes. The sea would come in closer and closer. You'd see death creeping toward you a few inches at a time.",THEON,83,312,False,False
+Where is it you come from?,OSHA,84,26,True,False
+The Iron Islands.,THEON,85,17,False,False
+They far away?,OSHA,86,14,True,False
+ You've never heard of the Iron Islands?,THEON,87,40,True,False
+"Trust me, you've never heard where I'm from neither.",OSHA,88,52,False,False
+"""Trust me, my lord."" You're not living in the wilderness anymore. In civilized lands, you refer to your betters by their proper titles.",THEON,89,135,False,False
+And what's that?,OSHA,90,16,True,False
+Lord.,THEON,91,5,False,False
+Why?,OSHA,92,4,True,False
+" Why? What do you mean why? My father is Balon Greyjoy, Lord of the Iron Islands.",THEON,93,81,False,False
+" What's that got to do with you? If your father's lord, how can you be lord too?",OSHA,94,80,True,False
+I will be lord after my father -,THEON,95,32,False,False
+So you're not lord now?,OSHA,96,23,True,False
+"No, you...You having a go at me? Is that it?",THEON,97,44,True,False
+I just don't understand how you Southerners do things.,OSHA,98,54,False,False
+I'm not a Southerner.,THEON,99,21,False,False
+You're from South of the Wall. That makes you a Southerner to me.,OSHA,100,65,False,False
+"You're an impudent little wench, aren't you?",THEON,101,44,True,False
+"Couldn't say, My Lord. Don't know what ""impunent"" means.",OSHA,102,56,False,False
+Impudent. It means rude. Disrespectful.,THEON,103,39,False,False
+Do you want to lose that chain?,THEON,104,31,True,False
+"What are you doing to our guest, Greyjoy?",ASHTER,105,41,True,False
+"What business is it of yours, Stark?",THEON,106,36,True,False
+" None, I suppose. Though it would be a shame if something bad happened to her and Robb found out, and somehow it was discovered you were responsible....",ASHTER,107,152,False,False
+She needs a lesson in manners. I'm going to give her one.,THEON,108,57,False,False
+You don't have that right.,ASHTER,109,26,False,False
+And you do?,THEON,110,11,True,False
+"Never said I did. Now leave her alone, will you? I'm sure she has a lot of work that needs to get done.",ASHTER,111,103,False,False
+"I do hope ""Lord Greyjoy"" wasn't bothering you too much.",ASHTER,112,55,False,False
+I'm used to worse than him. I'm used to men who could chew that boy up and pick their teeth with his bones.,OSHA,113,107,False,False
+I see.,ASHTER,114,6,False,False
+"Now, listen here: you tried to kill my brother. I don't like you. But I don't like Greyjoy either. And I'm not a bully. But how do I know you won't find a way to kill us all in our sleep one night?",ASHTER,115,197,True,False
+"Wouldn't really be much point in doing that now, would there? And after all, your brother did let me live.",OSHA,116,106,False,False
+True. But I -,ASHTER,117,13,False,False
+Ashter! The lady is our guest.,LUWIN,118,30,False,False
+"I know, Maester Luwin. We were just having a little friendly conversation.",ASHTER,119,74,False,False
+You should let her resume her duties.,LUWIN,120,37,False,False
+"Neither Ashter or Theon were bothering you, were they?",LUWIN,121,54,True,False
+No.,OSHA,122,3,False,False
+Why did you come here?,LUWIN,123,22,True,False
+"Didn't mean to come here. Meant to get much further South than this. As far South as South goes, before the Long Night comes.",OSHA,124,125,False,False
+Why? What are you afraid of?,LUWIN,125,28,True,False
+There's things that...sleep in the day and hunt at night....,OSHA,126,60,False,False
+Owls and Shadowcats and -,LUWIN,127,25,False,False
+I'm not talking about Owls and Shadowcats.,OSHA,128,42,False,False
+" The ""things"" you speak of—they've been gone for thousands of years.",LUWIN,129,68,False,False
+"They wasn't gone, old man. They was sleeping. And they ain't sleeping no more.",OSHA,130,78,False,False
+"I miss girls. Not even talking to them; I never talked to them. Just looking at them, hearing them giggle.",SAM,131,106,False,False
+Don't you miss girls?,SAM,132,21,True,False
+Riders. The horn. We have to blow the horn.,SAM,133,43,False,False
+Why is he alone?,JON,134,16,True,False
+"One blast for a Ranger returning, two for Wildlings, three for -",SAM,135,64,False,False
+There's no rider.,JON,136,17,False,False
+That's my Uncle Benjen's horse.,JON,137,31,False,False
+ Where's my uncle?,JON,138,18,True,False
+"Your Captain of the Guards now, Kormed. I need you to ensure that -",NED,139,67,False,False
+ Ned!,RENLY,140,5,False,False
+It's Robert. We were hunting - a boar -,RENLY,141,39,False,False
+" I should have spent more time with you, shown you how to be a man. I was never meant to be a father.",ROBERT,142,101,False,False
+Go on. You don't want to see this.,ROBERT,143,34,False,False
+My fault....,ROBERT,144,12,False,False
+Too much wine. Missed my thrust.,ROBERT,145,32,False,False
+It stinks. It stinks like death. Don't think I can't smell it.,ROBERT,146,62,False,False
+"I paid the bastard back, Ned. I drove my knife right through his brain. You ask them if I didn't. Ask them!",ROBERT,147,107,False,False
+"I want the funeral feast to be the biggest the Kingdoms ever saw. And I want everyone to taste the boar that got me. [to the others] Now leave us, the lot of you. I need to talk to Ned.",ROBERT,148,185,False,False
+"Robert, my sweet -",CERSEI,149,18,False,False
+"Out, all of you!",ROBERT,150,16,False,False
+You damned fool....,NED,151,19,False,False
+"Paper and ink on the table, write down what I say.",ROBERT,152,50,False,False
+"""In the name of Robert of the House Baratheon, first of..."" you know how it goes. Fill in the damn titles.",ROBERT,153,106,False,False
+"""I hereby command Eddard of House Stark"" - titles, titles - ""to serve as Lord Regent and Protector of the Realm upon my death to rule in my stead, until my son Joffrey comes of age"".",ROBERT,154,182,False,False
+Give it over.,ROBERT,155,13,False,False
+"Give it to the council after I'm dead. At least they'll say I did this right, this one thing. You'll rule now. You'll hate it worse than I did, but you'll do it well.",ROBERT,156,166,False,False
+"The girl - Daenerys. You were right. Varys, Littlefinger, my brother - worthless. No one to tell me ""no"" but you. Only you. Let her live. Stop it, if it's not too late.",ROBERT,157,168,False,False
+I will.,NED,158,7,False,False
+"And my son....help him, Ned. Make him better than me.",ROBERT,159,53,False,False
+I'll....I'll do everything I can to honor your memory.,NED,160,54,False,False
+My memory?,ROBERT,161,10,True,False
+"King Robert Baratheon, murdered by a pig....",ROBERT,162,44,False,False
+Give me something for the pain and let me die.,ROBERT,163,46,False,False
+ Give him milk of the poppy.,NED,164,28,False,False
+"He was reeling from the wine. He commanded us to step aside, but....I failed him....",BARRISTAN,165,84,False,False
+No man could have protected him from himself.,NED,166,45,False,False
+"I wonder, Ser Barristan, who gave the king this wine?",VARYS,167,53,True,False
+"His squire, from the king's own skin.",BARRISTAN,168,37,False,False
+ His squire....the Lannister boy?,NED,169,33,True,False
+Such a dutiful boy to make sure his Grace did not lack refreshment. I do hope the poor lad does not blame himself.,VARYS,170,114,False,False
+" His Grace has had a change of heart concerning Daenerys Targaryen. Whatever arrangements you made, unmake them. At once.",NED,171,121,False,False
+I'm afraid those birds have flown. The girl is likely dead already.,VARYS,172,67,False,False
+ The Stallion Who Mounts the World has no need for iron chairs.,DROGO,173,63,False,False
+" According to the prophecy, the Stallion will ride to the ends of the earth.",DAENERYS,174,76,False,False
+ The earth ends at the black salt sea. No horse can cross the poison water.,DROGO,175,75,False,False
+ The earth does not end at the sea. There are many dirts beyond the sea. The dirt where I was born.,DAENERYS,176,99,False,False
+ Not dirt. Lands.,DROGO,177,17,False,False
+" Lands, yes...[pause  There are thousands of ships in the free cities. Wooden horses that fly across the sea -",DAENERYS,178,110,False,False
+ Let's speak no more of wooden horses and iron chairs.,DROGO,179,54,False,False
+ It's not a chair. It's a... [in Common  Throne.,DAENERYS,180,48,False,False
+Throne?,DROGO,181,7,True,False
+ A chair for a King to sit upon...or a Queen.,DAENERYS,182,45,False,False
+ A King does not need a chair to sit upon. He only needs a horse.,DROGO,183,65,False,False
+Can't you help me make him understand?,DAENERYS,184,38,True,False
+"The Dothraki do things in their own time, for their own reasons. Have patience, Khaleesi. We will go home, I promise you.",JORAH,185,121,False,False
+"My brother was a fool, I know, but he was the rightful heir to the Seven Kingdoms.",DAENERYS,186,82,False,False
+" Have I said something funny, Ser?",DAENERYS,187,34,True,False
+"Forgive me, Khaleesi, but your ancestor Aegon the Conqueror didn't seize six of the kingdoms because they were his right; he had no right to them. He seized them because he could.",JORAH,188,179,False,False
+And because he had dragons.,DAENERYS,189,27,False,True
+" Ah well, having a few dragons makes things easier.",JORAH,190,51,False,True
+You don't believe it.,DAENERYS,191,21,False,False
+"Have you ever seen a dragon, Khaleesi? I believe what my eyes and ears report. As for the rest It was 300 years ago; who knows what really happened? Now if you'll pardon me, I'll seek out the merchant captain, see if he has any letters for me.",JORAH,192,243,False,True
+"Well, I'll come with you.",DAENERYS,193,25,False,False
+"No no, don't trouble yourself. Enjoy the market. I'll rejoin you soon enough.",JORAH,194,77,False,False
+"My son already has his name, but I'll try your summerwine. Just a taste.",DAENERYS,195,72,False,False
+"You have the honor of addressing Daenerys of the House Targaryen, Khaleesi of the riding men and princess of the Seven Kingdoms.",DOREAH,196,128,False,False
+Rise. I'd still like to taste that wine.,DAENERYS,197,40,False,False
+"You honor me, Ser.",DAENERYS,198,18,False,False
+I hope to repay your kindness someday.,DAENERYS,199,38,False,False
+Rakharo.,JORAH,200,8,False,False
+Huh?,RAKHARO,201,4,True,False
+ Put down that cask.,JORAH,202,20,False,False
+ Is something wrong?,DAENERYS,203,20,True,False
+I have a thirst. Open it.,JORAH,204,25,False,False
+Open it.,JORAH,205,8,False,False
+Pour.,JORAH,206,5,False,False
+ Do as he says.,DAENERYS,207,15,False,False
+You first.,JORAH,208,10,False,False
+ You will drink.,DAENERYS,209,16,False,False
+Khaleesi! Stop him!,DOREAH,210,19,False,False
+Come.,JORAH,211,5,False,False
+"You came to us as outlaws, poachers, rapers, killers, thieves. You came alone, in chains, without friends, nor honor. You came to us rich, and you came to us poor. Some of you bear the names of proud houses, others only bastard names or no names at all; it does not matter. All that is in the past. Here, on the Wall, are all one house. Tonight...",MORMONT,212,347,False,False
+You're allowed to look happy. You're going to be a Ranger. Isn't that what you always wanted?,SAM,213,93,True,False
+I want to find my Uncle. I know he's alive out there. I know he is.,JON,214,67,False,False
+"I wish I could help you, but I'm no Ranger. It's the steward's life for me.",SAM,215,75,False,False
+There's honor in being a steward.,JON,216,33,False,False
+"Not much, really. But there's food.",SAM,217,35,False,False
+"Here, you begin anew.",MORMONT,218,21,False,False
+"A man of the Night's Watch lives his life for the realm. Not for a king, or a lord, or the honor of this house or that house. Not for gold, nor glory, nor a woman's love. But for the realm! And all the people in it. You've all learned the words of the vow - think carefully before you say them. The penalty for desertion, is death. You can take your vows here tonight, at sunset. Do any of you still keep the Old Gods?",MORMONT,219,418,True,False
+"I do, my lord.",JON,220,14,False,False
+You'll want to take your vow before a heart tree as your Uncle did.,MORMONT,221,67,False,False
+"Yes, my lord.",JON,222,13,False,False
+"You'll find a weirwood a mile north of the Wall. And your Old Gods too, maybe.",MORMONT,223,78,False,False
+I still keep the Old Gods as well.,KONRAD,224,34,False,False
+"Naturally. You can accompany Snow to the heart tree to say your vows as well, then.",MORMONT,225,83,False,False
+"My lord, might I go as well?",SAM,226,28,True,False
+ Does House Tarly keep the Old Gods?,MORMONT,227,36,True,False
+"No, my lord. I was named in the light of the Seven, as my father was and his father before him.",SAM,228,95,False,False
+Why would you forsake the Gods of your father and your house?,THORNE,229,61,True,False
+The Night's Watch is my house now. The Seven have never answered my prayers. Perhaps the Old Gods will.,SAM,230,103,False,False
+"As you wish, lad.",MORMONT,231,17,False,False
+"You've all been assigned an order, according to our needs and your strengths.",MORMONT,232,77,False,False
+Halder to the Builders. Pyp to the Stewards.,MORMONT,233,44,False,False
+Toad to the Builders. Grenn to the Rangers.,MORMONT,234,43,False,False
+Samwell to the Stewards. Matthar to the Rangers. Dareon to the Stewards. Konrad to the Rangers.,MORMONT,235,95,False,False
+Balian to the Rangers. Rast to the Rangers. Jon to the Stewards. Rancer to the Builders. Echiel to the Builders.....,MORMONT,236,116,False,False
+"Rangers, with me.",JARAN,237,17,False,False
+"Samwell, you will assist me in the rookery and library. Pyp, you will report to Bowen Marsh in the kitchens. Luke, report to One-Eyed Joe in the stables. Dareon, we are sending you to Eastwatch. Present yourself to Borcas when you arrive; make no comment about his nose. Jon Snow, Lord Commander Mormont has requested you for his personal steward.",AEMON,238,347,False,False
+ Will I serve the Lord Commander's meals and fetch hot water for his bath?,JON,239,74,True,False
+"Certainly. And keep a fire burning in his chambers, change his sheets and blankets daily, and do everything else the Lord Commander requires of you.",AEMON,240,148,False,False
+ Do you take me for a servant?,JON,241,30,True,False
+We took you for a man of the Night's Watch. But perhaps we were wrong in that?,AEMON,242,78,True,False
+May I go?,JON,243,9,True,False
+As you wish.,AEMON,244,12,False,False
+Ser Jaran? Could you excuse me for a moment?,KONRAD,245,44,True,False
+"Alright, Konrad. Just be back here soon.",JARAN,246,40,False,False
+"Jon, wait! Don't you see what they're doing?",SAM,247,44,True,False
+"I see Ser Alliser's revenge, that's all! He wanted it and he got it!",JON,248,68,False,False
+"Jon, just calm down....",KONRAD,249,23,False,False
+ Don't you tell me to be calm! Stewards are nothing but maids!,JON,250,62,False,False
+"Wait a minute....not ten minutes ago, you said there was honor in being a steward. Or were you lying?",KONRAD,251,101,True,False
+ Easy for you to say! You're a ranger! I'm a better swordsman and rider than any of you! It's not fair.,JON,252,103,False,False
+Fair?,PYP,253,5,True,False
+"I was singing for a high lord at Acorn Hall when he put his hand on my leg and he wanted to see my cock. I pushed him away and he said he'd have my hands cut off for stealing their silver. So now I'm here, at the end of the world with no one to sing for but old men and little shits like you. I'll never see my family again. I'll never be inside a woman again. So don't tell me about fair.",PYP,254,389,False,False
+ I thought you were caught stealing a wheel of cheese for your starving sister?,SAM,255,79,True,False
+You think I was gonna tell a bunch of strangers that a high lord tried to grab my cock?,PYP,256,87,True,False
+"Could you sing me a song, Pyp? I'd like to hear a song.",SAM,257,55,False,False
+"Try and talk some sense into him, Sam. I need to get back to Ser Jaran.",KONRAD,258,71,False,False
+"Now listen to me. The old man is the Lord Commander of the Night's Watch. You'll be with him day and night. Yes, you'll clean his clothes. But you'll also take his letters, attend him at meetings, squire for him in battle. You'll know everything, be part of everything. And he asked for you himself. He wants to groom you for command.",SAM,259,334,False,False
+I just....I always wanted to be a ranger....,JON,260,44,False,False
+I always wanted to be a wizard.,SAM,261,31,False,False
+"What? No, I'm serious. So you'll stay and say your words with me?",SAM,262,65,True,False
+Where is Ser Kormed?,NED,263,20,True,False
+"I believe he went to the Steelkeep, Lord Stark, to see his nephew.",GUARD,264,66,False,False
+That's strange. He was supposed to report to me earlier.,NED,265,56,False,False
+"Lord Stark, a moment? Alone, if you will.",RENLY,266,41,False,False
+He named you Protector of the Realm.,RENLY,267,36,False,False
+He did.,NED,268,7,False,False
+ She won't care. Give me an hour and I can put a hundred swords at your command.,RENLY,269,80,False,False
+And what should I do with a hundred swords?,NED,270,43,True,False
+" Strike! Tonight while the castle sleeps. We must get Joffrey away from his mother and into our custody. Protector of the Realm or no, he who holds the King holds the Kingdom. Every moment you delay gives Cersei another moment to prepare. By the time Robert dies, it will be too late for the both of us.",RENLY,271,303,False,False
+What about Stannis?,NED,272,19,True,False
+Saving the Seven Kingdoms from Cersei and delivering them to Stannis? You have odd notions about protecting the realm.,RENLY,273,118,False,False
+ Stannis is your older brother.,NED,274,31,False,False
+ This isn't about the bloody line of succession! That didn't matter when you rebelled against the Mad King; it shouldn't matter now.,RENLY,275,132,False,False
+What's best for the Kingdoms? What's best for the people we rule? We all know what Stannis is. He inspires no love or loyalty. He's not a King. I am.,RENLY,276,149,False,False
+ Stannis is a commander.,NED,277,24,False,False
+He's led men into war twice. He destroyed the Greyjoy fleet.,NED,278,60,False,False
+"Yes, he's a good soldier; everyone knows that. So was Robert. Tell me something: Do you still believe good soldiers make good kings?",RENLY,279,132,True,False
+I will not dishonor Robert's last hours by shedding blood in his halls and dragging frightened children from their beds.,NED,280,120,False,False
+"You will sail to Dragonstone tonight. You will place this in the hand of Stannis Baratheon. Not his steward, not his Captain of the Guard, and not his wife. Only Stannis himself.",NED,281,178,False,False
+"Yes, My Lord.",TOMARD,282,13,False,False
+Now leave us.,NED,283,13,False,False
+My Lord protector.,LITTLEFINGER,284,18,False,False
+The King has no true born sons. Joffrey and Tommen are Jaime Lannister's bastards.,NED,285,82,False,False
+So when the King dies...,LITTLEFINGER,286,24,False,False
+"The throne passes to his brother, Lord Stannis.",NED,287,47,False,False
+So it would seem. Unless...,LITTLEFINGER,288,27,False,False
+" There is no ""unless"". He is the rightful heir. Nothing can change that.",NED,289,72,False,False
+And he cannot take the throne without your help; you would be wise to deny it to him and to make sure Joffrey succeeds.,LITTLEFINGER,290,119,False,False
+Do you have a shred of honor?,NED,291,29,True,False
+"You are now Hand of the King and Protector of the Realm. All of the power is yours; you need only reach out and take it. Make peace with the Lannisters. Release the Imp. Wed your daughter to Joffrey. We have plenty of time to get rid of Stannis, and if Joffrey seems likely to cause problems when he comes into his throne, we simply reveal his little secret and seat Lord Renly there instead.",LITTLEFINGER,292,392,False,False
+"""We?""",NED,293,5,False,False
+"You'll need someone to share these burdens. I assure you, my price would be modest.",LITTLEFINGER,294,83,False,False
+What you suggest is treason.,NED,295,28,False,False
+Only if we lose.,LITTLEFINGER,296,16,False,False
+"Make peace with the Lannisters, you say.",NED,297,40,False,False
+With the people who tried to murder my boy.,NED,298,43,False,False
+"We only make peace with our enemies, my lord. That's why it's called ""making peace"".",LITTLEFINGER,299,84,False,False
+No. I won't do it.,NED,300,18,False,False
+So it will be Stannis and war?,LITTLEFINGER,301,30,True,False
+There is no other choice. He is the heir.,NED,302,41,False,False
+"So why did you call me here? Not for my wisdom, clearly.",LITTLEFINGER,303,56,False,False
+" You promised Catelyn you would help me. The Queen has a dozen knights and a hundred men-at-arms - enough to overwhelm what remains of my household guard. I need the Gold Cloaks. The City Watch is 2,000 strong and sworn to defend the King's peace.",NED,304,247,False,False
+Look at you - you know what you want me to do.,LITTLEFINGER,305,46,False,False
+"You know it has to be done, but it's not honorable so the words stick in your throat. When the Queen proclaims one King and the Hand proclaims another, whose peace do the Gold Cloaks protect? Who do they follow?",LITTLEFINGER,306,211,True,False
+The man who pays them.,LITTLEFINGER,307,22,False,False
+"Welcome to the Watch, Snow.",JARAN,308,27,False,False
+What's he got there?,SAM,309,20,True,False
+"To me, Ghost. Bring it here.",JON,310,28,False,False
+Gods be good!,SAM,311,13,False,False
+ Is that a....hand?,KONRAD,312,19,True,False
+What will they do to him?,DAENERYS,313,25,True,False
+"When the khalasar rides, he'll be leashed to a saddle, forced to run behind the horses for as long as he can.",JORAH,314,109,False,False
+And when he falls?,DAENERYS,315,18,True,False
+I saw a man last nine miles once.,JORAH,316,33,False,False
+King Robert still wants me dead.,DAENERYS,317,32,False,False
+This poisoner was the first. He won't be the last.,JORAH,318,50,False,False
+"I thought he'd leave me alone, now that my brother is gone.",DAENERYS,319,59,False,False
+"He will never leave you alone. If you ride to darkest Asshai, his assassins will follow you; if you sailed all the way to the Basilisk Isles, his spies would tell him. He will never abandon the hunt. You're a Targaryen - the last Targaryen. Your son will have Targaryen blood with 40,000 riders behind him.",JORAH,320,306,False,False
+He will not have my son.,DAENERYS,321,24,False,False
+"He will not have you either, Khaleesi.",JORAH,322,38,False,False
+ Moon of my life. Are you hurt?,DROGO,323,31,True,False
+Jorah the Andal.,DROGO,324,16,False,False
+" I heard what you did. Choose any horse you wish, it is yours. I make this gift to you.",DROGO,325,87,False,False
+" And to my son, the Stallion Who Will Mount the World. I will also pledge a gift: I will give him the iron chair, that his mother's father sat upon. I will give him Seven Kingdoms. I, Drogo, will do this.",DROGO,326,204,False,False
+" I will take my Khalasar west to where the world ends and ride wooden horses across the black salt water as no Khal has done before! I will kill the men in iron suits and tear down their stone houses! I will rape their women, take their children as slaves, and bring their broken gods back to Vaes Dothrak!",DROGO,327,306,False,False
+" This, I vow. I, Drogo, son of Bharbo. I swear before the Mother of Mountains as the stars look down in witness!",DROGO,328,112,False,False
+Stop!,VARLY,329,5,False,False
+"No, all right. It's all right. Let him through.",NED,330,47,False,False
+King Joffrey?,NED,331,13,True,False
+All is accomplished; the City Watch is yours.,LITTLEFINGER,332,45,False,False
+Good. Is Lord Renly joining us?,NED,333,31,True,False
+"I fear Lord Renly has left the city. He rode through the old gate an hour before dawn with Ser Loras Tyrell and some 50 retainers, last seen galloping South in some haste.",VARYS,334,171,False,False
+"We stand behind you, Lord Stark.",JANOS,335,32,False,False
+Is Carmine Grayburn with you?,NED,336,29,True,False
+"All right, let's get this over with.",NED,337,36,False,False
+I command the council to make all necessary arrangements for my coronation. I wish to be crowned within the fortnight. Today I shall accept oaths of fealty from my loyal councilors.,JOFFREY,338,181,False,False
+"Ser Barristan, I believe no man here could ever question your honor.",NED,339,68,False,False
+ King Robert's seal. Unbroken.,BARRISTAN,340,30,False,False
+" ""Lord Eddard Stark is herein named Protector of the Realm, to rule as Regent until the heir come of age"".",BARRISTAN,341,106,False,False
+"May I see that letter, Ser Barristan?",CERSEI,342,37,True,False
+" Protector of the Realm. Is this meant to be your shield, Lord Stark? A piece of paper?",CERSEI,343,87,True,False
+ Those were the King's words.,BARRISTAN,344,29,False,False
+" We have a new king now. [to NED  Lord Eddard, when we last spoke you offered me some counsel. Allow me to return the courtesy: bend the knee, My Lord. Bend the knee and swear loyalty to my son and we shall allow you to live out your days in the gray waste you call home.",CERSEI,345,271,False,False
+Your son has no claim to the throne.,NED,346,36,False,False
+ Liar!,JOFFREY,347,6,False,False
+"You condemn yourself with your own mouth, Lord Stark. [to BARRISTAN] Ser Barristan, seize this traitor.",CERSEI,348,103,False,False
+"Ser Barristan is a good man, a loyal man. Do him no harm.",NED,349,57,False,False
+You think he stands alone?,CERSEI,350,26,True,False
+" Kill him! Kill all of them, I command it!",JOFFREY,351,42,False,False
+" Commander! Take the Queen and her children into custody. Escort them back to the royal apartments and keep them there, under guard.",NED,352,132,False,False
+Men of the Watch!,JANOS,353,17,False,False
+ I want no bloodshed. [to CERSEI  Tell your men to lay down their swords. No one needs to die.,NED,354,94,False,False
+Now!,JANOS,355,4,False,False
+I did warn you not to trust me.,LITTLEFINGER,356,31,False,False
