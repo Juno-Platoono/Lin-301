@@ -36,18 +36,6 @@ print("Single l frequency:", round(l_freq, 2), "%")#weird way to do percentages 
 print("Double ll frequency:", round(ll_freq, 2), "%")
 ```
 
-```{python}
-import matplotlib.pyplot as plt
-
-labels = ["Single l", "Double ll"]
-frequencies = [l_amount, ll_amount]
-
-plt.bar(labels, frequencies)
-plt.title("Frequency of Single l vs. Double ll in Y Gododdin")
-plt.ylabel("Number of Words")
-plt.xlabel("Letter Pattern")
-plt.show()
-```
 
 ```{python}
 from collections import Counter
