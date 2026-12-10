@@ -22,3 +22,26 @@ def cv_pattern(word):
 ```{python}
 cv_pattern("catad")
 ```
+
+
+```{python}
+def syllabify(word):
+    """Break a Hawaiian word into a list of syllables."""
+    syllables = []
+    current_syllable = ""
+
+    for letter in word:
+        current_syllable += letter
+
+        if is_vowel(letter):
+            syllables.append(current_syllable)
+            current_syllable = ""
+
+    return syllables
+
+
+def count_syllables(word):
+    """Return the number of syllables in a word."""
+    return len(syllabify(word))
+
+```
