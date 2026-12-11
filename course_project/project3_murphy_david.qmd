@@ -53,7 +53,7 @@ for word in df["word"]:#go through the 'word' column word by word
 
 single_l_freq = Counter(l_context)#count how many times each combo shows up
 
-#print(single_l_freq.most_common(20))
+print(single_l_freq.most_common())
 ```
 
 ```{python}
@@ -70,7 +70,7 @@ for word in df["word"]:
 
 double_l_freq = Counter(ll_context)
 
-#print(double_l_freq.most_common(20))
+print(double_l_freq.most_common())
 ```
 
 ```{python}
@@ -87,14 +87,14 @@ def get_pattern(before, after):#defines a function to check the consonant/vowel 
 l_envi_df = pd.DataFrame(
     [
         {"Before": before, "After": after,"Pattern": get_pattern(before, after), "Frequency": count}
-        for (before, after), count in single_l_freq.most_common(20)
+        for (before, after), count in single_l_freq.most_common()
     ]
 )
 
 ll_envi_df = pd.DataFrame(
     [
         {"Before": before, "After": after,"Pattern": get_pattern(before, after), "Frequency": count}
-        for (before, after), count in double_l_freq.most_common(20)
+        for (before, after), count in double_l_freq.most_common()
     ]
 )
 
