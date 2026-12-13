@@ -13,7 +13,7 @@ All links on the page are functioning properly, though I noticed there wasn’t 
 
 # feedback on Eli's summary squib
 
-The summary paper is 3 pages, including the title page. If the Total page count after all sections are fully written is intended to be 2 pages or less then there will need to be major slimming. It has a fitting title and clear sections.
+The summary paper is 3 pages, including the title page. If the *total* page count after all sections are fully written is intended to be 2 pages or less then there will need to be major slimming. It has a fitting title and clear sections.
 
 Any reader could follow the writing. Information is detailed and given in a logical order.
 
