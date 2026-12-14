@@ -23,3 +23,12 @@ There are no inconsistencies between the page and the summary and no typographic
 
 # question 
 age was mentioned as one of the data points available, it seems like that would be very closely linked to the usage of older, fading forms of pronouns. Obviously, the data wasn’t chosen for the final and that is not a problem in any way, but on a personal level I’m curious about the age of the speakers in group A.
+
+
+
+
+# revisions
+- Fixed many capitalization errors
+- Fixed a partially incomplete sentence
+- changed the wording of the explanation of the first two tables to be more clear
+- including description of place and manner of each phoneme to clarify /ɬ/ is not dark l
