@@ -203,7 +203,7 @@ display(pattern_comparison)
 # plot
 pattern_comparison.plot(
     kind="bar",
-    figsize=(10, 6),
+    figsize=(4, 3),
     color=["blue", "red"]
 )
 
