@@ -1,0 +1,272 @@
+```{python}
+import sys
+from lin301 import *
+
+import re
+import pandas as pd
+import matplotlib.pyplot as plt
+```
+
+```{python}
+with open("y_gododdin.txt", "r", encoding="utf-8") as f:
+    raw_text = f.read()
+```
+
+```{python}
+raw_text[:500]
+```
+
+```{python}
+words = re.split(r"[\W_]+", raw_text.lower())
+words = [w for w in words if w != ""]
+```
+
+```{python}
+words[:500]
+```
+
+```{python}
+
+chapters = re.split(r"(?im)^[IVXLCDM]+\.", raw_text)
+
+rows = []
+chapter_num = 0
+for chapter in chapters:
+    chapter_num += 1
+    words = re.split(r"[\W_]+", chapter.lower())
+    words = [w for w in words if w != ""]
+    for w in words:
+        rows.append({"word": w, "section": chapter_num,})
+df = pd.DataFrame(rows)
+df["text"] = "Y Gododdin"
+```
+
+
+
+```{python}
+def contains_ll(w):
+    return "ll" in w
+
+df["contains_ll"] = df["word"].apply(contains_ll)
+```
+```{python}
+def contains_l(w):
+    return w.count("l") == 1
+
+df["contains_one_l"] = df["word"].apply(contains_l)
+
+```
+```{python}
+print(df.head())
+print(df.tail())
+```
+
+```{python}
+df.to_csv("project2_murphy_david.csv", index=False, encoding="utf-8-sig")
+```
+```{python}
+check = pd.read_csv("project2_murphy_david.csv")
+print(len(df), len(check))
+check.head()
+```
+
+
+```{python}
+l_amount = df["contains_one_l"].sum()# count words containing exactly one l
+ll_amount = df["contains_ll"].sum()# count words containing ll
+
+print("Words containing l:", l_amount)#check the numbers
+print("Words containing ll:", ll_amount)
+```
+
+```{python}
+total_words = len(df)#find tokens
+
+l_freq = (l_amount / total_words) * 100#find the frequency of words containing one l compared to all words
+ll_freq = (ll_amount / total_words) * 100#find the frequency of words containing l compared to all words
+
+print("Single l frequency:", round(l_freq, 2), "%")#weird way to do percentages from a forum, i dont remember why i did it this way honestly
+print("Double ll frequency:", round(ll_freq, 2), "%")
+```
+
+
+```{python}
+from collections import Counter
+
+l_context = []#empty list to hold the surrounding letters
+
+for word in df["word"]:#go through the 'word' column word by word
+    if word.count("l") == 1:#if the word has only one l
+        i = word.index("l")#find where the l is in the word
+
+        before = word[i-1] if i > 0 else "START"#find the letter just before l, if there isnt one just lable it "START"
+        after = word[i+1] if i < len(word)-1 else "END"#find the letter just after l, if there isnt one "END"
+
+        l_context.append((before, after))#add the pair to the list
+
+single_l_freq = Counter(l_context)#count how many times each combo shows up
+
+print(single_l_freq.most_common())
+```
+
+```{python}
+ll_context = []#this all works like above but for ll
+
+for word in df["word"]:
+    if "ll" in word:
+        i = word.index("ll")
+
+        before = word[i-1] if i > 0 else "START"
+        after = word[i+2] if i+2 < len(word) else "END"#this bit needed to be tweeked to not count the second l as the following character.
+
+        ll_context.append((before, after))
+
+double_l_freq = Counter(ll_context)
+
+print(double_l_freq.most_common())
+```
+
+```{python}
+def get_pattern(before, after):#defines a function to check the consonant/vowel pattern
+    vowels = "aeiouy"#our vowels
+
+    before_type = "#" if before == "START" else ("V" if before in vowels else "C")#if there isnt a character before use "#" to show a word boundry, if there is check if its a vowel and use "V", if not use "C"
+    after_type = "#" if after == "END" else ("V" if after in vowels else "C")#same but for the following character
+
+    return before_type + "C" + after_type#return your CCV, #CC whatever, im treating ll as just one consonant because it repesents one sound
+```
+
+```{python}
+l_envi_df = pd.DataFrame(
+    [
+        {"Before": before, "After": after,"Pattern": get_pattern(before, after), "Frequency": count}
+        for (before, after), count in single_l_freq.most_common()
+    ]
+)
+
+ll_envi_df = pd.DataFrame(
+    [
+        {"Before": before, "After": after,"Pattern": get_pattern(before, after), "Frequency": count}
+        for (before, after), count in double_l_freq.most_common()
+    ]
+)
+
+print("Single l Environments:")
+display(l_envi_df)
+
+print("Double ll Environments:")
+display(ll_envi_df)
+
+```
+
+```{python}
+# count letters before single l and double ll
+before_l = Counter()
+before_ll = Counter()
+
+for (before, after), count in single_l_freq.items():
+    before_l[before] += count
+
+for (before, after), count in double_l_freq.items():
+    before_ll[before] += count
+
+# combine the frequencies into one dataframe
+comparison_df = pd.DataFrame({
+    "Single l": before_l,
+    "Double ll": before_ll
+}).fillna(0)
+
+# plot
+comparison_df.plot(
+    kind="bar",
+    color=["blue", "red"],
+    figsize=(12, 6),
+    width=0.8
+)
+
+plt.title("Letters Before Single l vs. Double ll in Y Gododdin")
+plt.xlabel("Preceding Letter")
+plt.ylabel("Frequency")
+plt.xticks(rotation=0)
+plt.legend(title="Letter Pattern")
+plt.tight_layout()
+plt.show()
+```
+
+```{python}
+# count letters after single l and double ll
+after_l = Counter()
+after_ll = Counter()
+
+for (before, after), count in single_l_freq.items():
+    after_l[after] += count
+
+for (before, after), count in double_l_freq.items():
+    after_ll[after] += count
+
+# combine freq into one dataframe
+after_comparison_df = pd.DataFrame({
+    "Single l": after_l,
+    "Double ll": after_ll
+}).fillna(0)
+
+# plot a chart
+after_comparison_df.plot(
+    kind="bar",
+    color=["blue", "red"],
+    figsize=(12, 6),
+    width=0.8
+)
+
+plt.title("Letters After Single l vs. Double ll in Y Gododdin")
+plt.xlabel("Following Letter")
+plt.ylabel("Frequency")
+plt.xticks(rotation=0)
+plt.legend(title="Letter Pattern")
+plt.tight_layout()
+plt.show()
+```
+
+```{python}
+# count patterns
+l_patterns = Counter()
+ll_patterns = Counter()
+
+for (before, after), count in single_l_freq.items():
+    pattern = get_pattern(before, after)
+    l_patterns[pattern] += count
+
+for (before, after), count in double_l_freq.items():
+    pattern = get_pattern(before, after)
+    ll_patterns[pattern] += count
+
+# combine into dataframe
+pattern_comparison = pd.DataFrame({
+    "Single l": l_patterns,
+    "Double ll": ll_patterns
+}).fillna(0)
+
+display(pattern_comparison)
+
+# plot
+pattern_comparison.plot(
+    kind="bar",
+    figsize=(4, 3),
+    color=["blue", "red"]
+)
+
+plt.title("Phonological Environments of Single l vs. Double ll")
+plt.xlabel("Phonological Environment")
+plt.ylabel("Frequency")
+plt.xticks(rotation=0)
+plt.legend(title="Letter Pattern")
+plt.tight_layout()
+plt.show()
+```
+
+# revisions
+- Fixed many capitalization errors
+- Fixed a partially incomplete sentence
+- changed the wording of the explanation of the first two tables to be more clear
+- including description of place and manner of each phoneme to clarify /ɬ/ is not dark l
+- added \label \ref and all that jazz to LateX
